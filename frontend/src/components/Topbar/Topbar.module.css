@@ -1,0 +1,158 @@
+/* --------------------------------------------------
+   TOPBAR MAIN CONTAINER
+-------------------------------------------------- */
+
+.topbar {
+  height: 90px;
+  background: #ffffff;
+  border-bottom: 1px solid #e8edf5;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 32px;
+}
+
+/* --------------------------------------------------
+   PAGE TITLE
+-------------------------------------------------- */
+
+.pageTitle h2 {
+  color: #172554;
+  font-size: 21px;
+  margin: 0 0 5px;
+}
+
+.pageTitle p {
+  color: #94a3b8;
+  font-size: 12px;
+  margin: 0;
+}
+
+/* --------------------------------------------------
+   TOPBAR ACTIONS
+-------------------------------------------------- */
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+/* --------------------------------------------------
+   SEARCH BOX
+-------------------------------------------------- */
+
+.searchBox {
+  width: 230px;
+  height: 39px;
+
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  padding: 0 12px;
+
+  background: #f7f9fc;
+  border: 1px solid #e8edf5;
+  border-radius: 9px;
+
+  color: #94a3b8;
+}
+
+.searchBox input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+
+  font-size: 12px;
+  color: #172554;
+}
+
+/* --------------------------------------------------
+   NOTIFICATION BUTTON
+-------------------------------------------------- */
+
+.notificationButton {
+  position: relative;
+
+  background: transparent;
+  border: none;
+
+  color: #64748b;
+  cursor: pointer;
+}
+
+.notificationDot {
+  position: absolute;
+  top: 0;
+  right: 0;
+
+  width: 7px;
+  height: 7px;
+
+  background: #ef4444;
+  border-radius: 50%;
+}
+
+/* --------------------------------------------------
+   USER PROFILE
+-------------------------------------------------- */
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+
+  background: #dbeafe;
+  color: #2563eb;
+
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-weight: 700;
+}
+
+.profileInfo h4 {
+  font-size: 12px;
+  color: #172554;
+  margin: 0 0 3px;
+}
+
+.profileInfo span {
+  font-size: 10px;
+  color: #64748b;
+  text-transform: capitalize;
+}
+
+/* --------------------------------------------------
+   RESPONSIVE DESIGN
+-------------------------------------------------- */
+
+@media (max-width: 768px) {
+  .topbar {
+    padding: 0 15px;
+  }
+
+  .searchBox {
+    display: none;
+  }
+
+  .profileInfo {
+    display: none;
+  }
+
+  .actions {
+    gap: 12px;
+  }
+}

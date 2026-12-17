@@ -1,0 +1,22 @@
+GradeVisionAI_Project/
+├── README.md
+├── backend/
+│   ├── app.py
+│   ├── requirements.txt
+│   ├── .env.example
+│   └── database.sql
+└── frontend/
+    ├── index.html
+    ├── package.json
+    ├── package-lock.json
+    ├── vite.config.js
+    └── src/
+        ├── main.jsx
+        ├── styles.css
+        ├── assets/
+        │   └── gradevision-logo.png
+        └── components/
+            ├── LandingPage.jsx
+            └── LandingPage.module.css
+
+Note: node_modules and generated build/cache files are intentionally excluded.

@@ -1,0 +1,586 @@
+/* --------------------------------------------------
+   PRACTICE MAIN CONTAINER
+-------------------------------------------------- */
+
+.practice {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+/* --------------------------------------------------
+   PAGE HEADING
+-------------------------------------------------- */
+
+.pageHeading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pageHeading h2 {
+  font-size: 22px;
+  color: #172554;
+  margin: 0 0 7px;
+}
+
+.pageHeading p {
+  color: #94a3b8;
+  font-size: 13px;
+  margin: 0;
+}
+
+.headingIcon {
+  width: 43px;
+  height: 43px;
+
+  background: #eaf1ff;
+  color: #2563eb;
+
+  border-radius: 11px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* --------------------------------------------------
+   STATISTICS GRID
+-------------------------------------------------- */
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.statCard {
+  background: #ffffff;
+  border: 1px solid #e8edf5;
+  border-radius: 13px;
+  padding: 20px;
+}
+
+.statTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.statIcon {
+  width: 43px;
+  height: 43px;
+  border-radius: 11px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.blue {
+  background: #eaf1ff;
+  color: #2563eb;
+}
+
+.green {
+  background: #e7f9ef;
+  color: #16a34a;
+}
+
+.purple {
+  background: #f2ebff;
+  color: #8b5cf6;
+}
+
+.orange {
+  background: #fff4e5;
+  color: #f59e0b;
+}
+
+.cardArrow {
+  color: #94a3b8;
+}
+
+.statCard p {
+  color: #8491a5;
+  font-size: 12px;
+  margin: 0 0 8px;
+}
+
+.statCard h2 {
+  color: #172554;
+  font-size: 25px;
+  margin: 0;
+}
+
+/* --------------------------------------------------
+   AI RECOMMENDATION CARD
+-------------------------------------------------- */
+
+.recommendationCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+
+  background: #eaf1ff;
+  border: 1px solid #dbeafe;
+  border-radius: 13px;
+
+  padding: 24px;
+}
+
+.recommendationIcon {
+  width: 50px;
+  min-width: 50px;
+  height: 50px;
+
+  background: #dbeafe;
+  color: #2563eb;
+
+  border-radius: 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.recommendationContent h3 {
+  color: #1e40af;
+  font-size: 16px;
+  margin: 0 0 8px;
+}
+
+.recommendationContent p {
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.recommendedSubjects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 15px;
+}
+
+.recommendedSubjects span {
+  background: #ffffff;
+  color: #2563eb;
+
+  border: 1px solid #dbeafe;
+  border-radius: 7px;
+
+  padding: 7px 11px;
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* --------------------------------------------------
+   PRACTICE SECTION HEADER
+-------------------------------------------------- */
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.sectionHeader h3 {
+  color: #172554;
+  font-size: 17px;
+  margin: 0 0 6px;
+}
+
+.sectionHeader p {
+  color: #94a3b8;
+  font-size: 12px;
+  margin: 0;
+}
+
+/* --------------------------------------------------
+   SEARCH AND FILTERS
+-------------------------------------------------- */
+
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.searchBox {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  width: 210px;
+  height: 39px;
+
+  background: #ffffff;
+  border: 1px solid #e8edf5;
+  border-radius: 9px;
+
+  padding: 0 12px;
+  color: #94a3b8;
+
+  box-sizing: border-box;
+}
+
+.searchBox input {
+  width: 100%;
+  min-width: 0;
+
+  border: none;
+  outline: none;
+  background: transparent;
+
+  color: #172554;
+  font-size: 12px;
+}
+
+.searchBox:focus-within {
+  border-color: #3b82f6;
+}
+
+.filterSelect {
+  height: 39px;
+
+  background: #ffffff;
+  border: 1px solid #e8edf5;
+  border-radius: 9px;
+
+  padding: 0 12px;
+
+  color: #64748b;
+  font-size: 12px;
+
+  cursor: pointer;
+  outline: none;
+}
+
+.filterSelect:focus {
+  border-color: #3b82f6;
+}
+
+/* --------------------------------------------------
+   PRACTICE TEST GRID
+-------------------------------------------------- */
+
+.practiceGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* --------------------------------------------------
+   PRACTICE TEST CARD
+-------------------------------------------------- */
+
+.practiceCard {
+  display: flex;
+  flex-direction: column;
+
+  background: #ffffff;
+  border: 1px solid #e8edf5;
+  border-radius: 13px;
+
+  padding: 22px;
+
+  transition: 0.2s ease;
+}
+
+.practiceCard:hover {
+  border-color: #bfdbfe;
+  box-shadow: 0 5px 18px rgba(37, 99, 235, 0.06);
+  transform: translateY(-2px);
+}
+
+.practiceCardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 18px;
+}
+
+.subjectIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.practiceCard h3 {
+  color: #172554;
+  font-size: 15px;
+  margin: 0 0 8px;
+}
+
+.practiceCard p {
+  color: #94a3b8;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* --------------------------------------------------
+   DIFFICULTY LABELS
+-------------------------------------------------- */
+
+.difficulty {
+  padding: 6px 10px;
+  border-radius: 6px;
+
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.easy {
+  background: #e7f9ef;
+  color: #16a34a;
+}
+
+.medium {
+  background: #fff4e5;
+  color: #d97706;
+}
+
+.hard {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+/* --------------------------------------------------
+   AI RECOMMENDED LABEL
+-------------------------------------------------- */
+
+.recommendedArea {
+  min-height: 42px;
+
+  display: flex;
+  align-items: center;
+}
+
+.recommendedBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+
+  background: #eaf1ff;
+  color: #2563eb;
+
+  padding: 5px 8px;
+  border-radius: 6px;
+
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* --------------------------------------------------
+   PRACTICE TEST DETAILS
+-------------------------------------------------- */
+
+.testDetails {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+
+  border-top: 1px solid #e8edf5;
+
+  padding-top: 16px;
+  margin-top: auto;
+  margin-bottom: 18px;
+}
+
+.testDetails span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  color: #64748b;
+  font-size: 11px;
+}
+
+/* --------------------------------------------------
+   PRACTICE ACTION BUTTON
+-------------------------------------------------- */
+
+.practiceButton {
+  width: 100%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+
+  background: #2563eb;
+  color: #ffffff;
+
+  border: none;
+  border-radius: 8px;
+
+  padding: 11px 14px;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.practiceButton:hover {
+  background: #1d4ed8;
+}
+
+.practiceButton:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+/* --------------------------------------------------
+   ACTION MESSAGE
+-------------------------------------------------- */
+
+.messageBox {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+
+  background: #eaf1ff;
+  border: 1px solid #dbeafe;
+  border-radius: 9px;
+
+  padding: 14px 16px;
+
+  color: #1e40af;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.messageBox button {
+  background: transparent;
+  border: none;
+
+  color: #2563eb;
+  font-size: 22px;
+
+  cursor: pointer;
+}
+
+/* --------------------------------------------------
+   EMPTY SEARCH STATE
+-------------------------------------------------- */
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  background: #ffffff;
+  border: 1px solid #e8edf5;
+  border-radius: 13px;
+
+  padding: 45px 20px;
+
+  text-align: center;
+  color: #94a3b8;
+}
+
+.emptyState h3 {
+  color: #172554;
+  font-size: 16px;
+  margin: 15px 0 8px;
+}
+
+.emptyState p {
+  color: #94a3b8;
+  font-size: 12px;
+  margin: 0 0 18px;
+}
+
+.emptyState button {
+  background: #eaf1ff;
+  color: #2563eb;
+
+  border: none;
+  border-radius: 8px;
+
+  padding: 10px 15px;
+
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* --------------------------------------------------
+   SAMPLE DATA DISCLAIMER
+-------------------------------------------------- */
+
+.demoNote {
+  font-size: 11px;
+  color: #94a3b8;
+  text-align: right;
+  margin: 0;
+}
+
+/* --------------------------------------------------
+   RESPONSIVE DESIGN
+-------------------------------------------------- */
+
+@media (max-width: 1200px) {
+  .practiceGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1000px) {
+  .statsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sectionHeader {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .statsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .practiceGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .filters {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .searchBox {
+    width: 100%;
+  }
+
+  .filterSelect {
+    width: 100%;
+  }
+
+  .recommendationCard {
+    flex-direction: column;
+    padding: 18px;
+  }
+
+  .practiceCard {
+    padding: 18px;
+  }
+}

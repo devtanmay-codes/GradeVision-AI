@@ -1,0 +1,42 @@
+# React and Vite
+node_modules/
+dist/
+.vite/
+build/
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Student data and database backups
+*.xlsx
+*.xls
+*.csv
+*.dump
+*.sql.gz
+*.db
+*.sqlite
+*.sqlite3
+data/
+uploads/
+backups/
+private_data/
+database_exports/
+
+# IDE and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

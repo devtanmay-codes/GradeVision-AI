@@ -1,0 +1,643 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
+
+/* Basic Settings */
+:global(*) {
+  box-sizing: border-box;
+}
+
+:global(body) {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+:global(button),
+:global(input) {
+  font: inherit;
+}
+
+:global(button) {
+  cursor: pointer;
+}
+
+.pageShell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 34px 24px 18px;
+  overflow: hidden;
+  position: relative;
+  font-family: "DM Sans", sans-serif;
+  color: #10234b;
+  background: linear-gradient(145deg, #fbfdff, #f1f6ff, #ffffff);
+}
+
+/* Background Effects */
+.ambient {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.ambientOne {
+  width: 330px;
+  height: 330px;
+  background: #c9ddff;
+  top: -140px;
+  left: -100px;
+}
+
+.ambientTwo {
+  width: 380px;
+  height: 380px;
+  background: #dce5ff;
+  right: -180px;
+  bottom: -160px;
+}
+
+/* Main Panel */
+.heroPanel {
+  width: min(100%, 1100px);
+  min-height: 820px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 30px;
+  border: 1px solid rgba(61, 126, 226, 0.2);
+  background: linear-gradient(145deg, #ffffff, #f5f9ff, #edf4ff);
+  box-shadow: 0 28px 80px rgba(25, 67, 128, 0.13);
+}
+
+.gridTexture {
+  position: absolute;
+  inset: 0;
+  opacity: 0.55;
+  background-image:
+    linear-gradient(rgba(48, 116, 207, 0.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(48, 116, 207, 0.075) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom, black, transparent 83%);
+}
+
+.heroPanel::before,
+.heroPanel::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(45, 115, 218, 0.13);
+  border-radius: 50%;
+}
+
+.heroPanel::before {
+  width: 560px;
+  height: 560px;
+  top: -340px;
+  left: calc(50% - 280px);
+}
+
+.heroPanel::after {
+  width: 720px;
+  height: 720px;
+  top: -420px;
+  left: calc(50% - 360px);
+}
+
+/* Main Content */
+.heroInner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 44px 22px 32px;
+  text-align: center;
+}
+
+/* Logo */
+.brandLockup {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 10px;
+}
+
+.brandLogo {
+  width: 205px;
+  height: 137px;
+  object-fit: contain;
+  display: block;
+}
+
+/* Heading */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 13px;
+  color: #2865b9;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.17em;
+}
+
+.eyebrowDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #1685ed;
+  box-shadow: 0 0 0 4px rgba(22, 133, 237, 0.12);
+}
+
+.heroInner h1 {
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(30px, 4vw, 43px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+  color: #11234b;
+  margin: 0;
+}
+
+.heroDescription {
+  max-width: 510px;
+  color: #657693;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 13px 0 25px;
+}
+
+/* Login Card */
+.loginCard {
+  width: min(100%, 440px);
+  padding: 29px 31px 23px;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid #dce8fb;
+  border-radius: 20px;
+  box-shadow: 0 20px 55px rgba(32, 78, 145, 0.13);
+  backdrop-filter: blur(14px);
+}
+
+.cardHeading {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin-bottom: 23px;
+}
+
+.cardIcon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: #1769d2;
+  background: #eaf3ff;
+  border-radius: 12px;
+}
+
+.cardKicker {
+  color: #3976c4;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  margin: 0 0 5px;
+}
+
+.cardHeading h2,
+.signedInState h2 {
+  font-family: "Manrope", sans-serif;
+  font-size: 21px;
+  font-weight: 700;
+  color: #12244a;
+  margin: 0 0 4px;
+  letter-spacing: -0.03em;
+}
+
+.cardDescription {
+  margin: 0;
+  color: #71809a;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Input Fields */
+.fieldLabel {
+  display: block;
+  color: #263c60;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.passwordLabel {
+  margin-top: 17px;
+}
+
+.inputWrap {
+  height: 49px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 14px;
+  border: 1px solid #dce5f2;
+  border-radius: 11px;
+  color: #3974c4;
+  background: #fbfdff;
+  transition: 0.2s;
+}
+
+.inputWrap:focus-within {
+  border-color: #4388ed;
+  background: white;
+  box-shadow: 0 0 0 4px rgba(49, 126, 231, 0.1);
+}
+
+.inputWrap input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #14284d;
+  font-size: 13px;
+}
+
+.inputWrap input::placeholder {
+  color: #a0acc0;
+}
+
+/* Password Visibility */
+.visibilityButton {
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: #8493aa;
+  padding: 3px;
+}
+
+/* Form Options */
+.formOptions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin: 17px 0 20px;
+}
+
+.rememberOption {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #61718d;
+  font-size: 11px;
+}
+
+.rememberOption input {
+  accent-color: #1769d2;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+}
+
+.textLink {
+  border: 0;
+  background: transparent;
+  color: #246bc5;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 0;
+}
+
+.textLink:hover {
+  color: #5b39d4;
+  text-decoration: underline;
+}
+
+/* Login Button */
+.submitButton {
+  width: 100%;
+  min-height: 49px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 11px;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  background: linear-gradient(100deg, #0876e8, #245de0, #6245e9);
+  box-shadow: 0 9px 20px rgba(39, 102, 219, 0.22);
+  transition: 0.2s;
+}
+
+.submitButton:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(39, 102, 219, 0.3);
+}
+
+.submitButton:disabled {
+  opacity: 0.65;
+  cursor: wait;
+  transform: none;
+}
+
+/* Messages */
+.secureNote {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  color: #8492a9;
+  font-size: 10px;
+  margin-top: 19px;
+}
+
+.statusMessage {
+  font-size: 11px;
+  line-height: 1.5;
+  border-radius: 9px;
+  padding: 9px 11px;
+  margin: 0 0 14px;
+}
+
+.error {
+  color: #a33434;
+  background: #fff2f1;
+  border: 1px solid #ffd9d5;
+}
+
+.success {
+  color: #246844;
+  background: #effaf3;
+  border: 1px solid #d2f0dc;
+}
+
+/* Successful Login */
+.signedInState {
+  text-align: center;
+}
+
+.successMark {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  color: #187b50;
+  background: #e8f8ef;
+  border-radius: 16px;
+  margin: 0 auto 15px;
+}
+
+.signedInState .cardKicker {
+  margin-bottom: 7px;
+}
+
+.signedInState .cardDescription {
+  margin: 8px 0 14px;
+}
+
+.roleChip {
+  display: inline-block;
+  border-radius: 100px;
+  padding: 7px 12px;
+  color: #2466ba;
+  background: #edf5ff;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  margin-bottom: 13px;
+}
+
+/* Footer */
+.heroFooter {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #8292ac;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  font-weight: 700;
+  margin-top: 26px;
+}
+
+.heroFooter i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #4388df;
+}
+
+.pageFooter {
+  color: #8a98ad;
+  font-size: 10px;
+  text-align: center;
+  padding: 16px 8px 0;
+}
+
+.pageFooter span {
+  color: #4284d8;
+  padding: 0 5px;
+}
+
+/* Mobile Design */
+@media (max-width: 600px) {
+  .pageShell {
+    padding: 12px;
+    justify-content: flex-start;
+  }
+
+  .heroPanel {
+    min-height: calc(100vh - 52px);
+    border-radius: 20px;
+  }
+
+  .heroInner {
+    padding: 27px 15px 24px;
+  }
+
+  .brandLogo {
+    width: 170px;
+    height: 113px;
+  }
+
+  .eyebrow {
+    font-size: 8px;
+    letter-spacing: 0.12em;
+  }
+
+  .heroInner h1 {
+    font-size: 29px;
+  }
+
+  .heroDescription {
+    font-size: 12px;
+    margin: 11px 0 20px;
+  }
+
+  .loginCard {
+    padding: 23px 19px 20px;
+    border-radius: 17px;
+  }
+
+  .cardHeading h2 {
+    font-size: 19px;
+  }
+
+  .heroFooter {
+    font-size: 8px;
+    gap: 8px;
+  }
+
+  .pageFooter {
+    font-size: 9px;
+  }
+}
+
+/*XXXXXX for the different section staff or student  XXXXXX */
+
+/* Account Type Selection */
+
+.roleSelector {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 11px;
+  margin-bottom: 21px;
+}
+
+.roleOption {
+  min-height: 105px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 12px 8px;
+  border: 1px solid #dce5f2;
+  border-radius: 12px;
+  background: #fbfdff;
+  color: #7d8ca5;
+  transition: all 0.2s ease;
+}
+
+.roleOption span {
+  color: #263c60;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.roleOption small {
+  color: #8997ac;
+  font-size: 10px;
+}
+
+.roleOption:hover {
+  border-color: #75a7ed;
+  background: #f5f9ff;
+}
+
+.roleOptionActive {
+  border: 1.5px solid #4388ed;
+  background: #edf5ff;
+  color: #1769d2;
+  box-shadow: 0 0 0 3px rgba(49, 126, 231, 0.08);
+}
+
+.roleOptionActive span {
+  color: #1769d2;
+}
+
+.roleOptionActive small {
+  color: #5c7fae;
+}
+
+.roleOption:focus-visible {
+  outline: 3px solid rgba(49, 126, 231, 0.25);
+  outline-offset: 2px;
+}
+
+/* Account Type Selection - Student, Staff and Admin */
+
+.roleSelector {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 11px;
+  margin-bottom: 21px;
+}
+
+.roleOption {
+  min-height: 105px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 12px 8px;
+  border: 1px solid #dce5f2;
+  border-radius: 12px;
+  background: #fbfdff;
+  color: #7d8ca5;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.roleOption span {
+  color: #263c60;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.roleOption small {
+  color: #8997ac;
+  font-size: 10px;
+}
+
+.roleOption:hover {
+  border-color: #75a7ed;
+  background: #f5f9ff;
+}
+
+.roleOptionActive {
+  border: 1.5px solid #4388ed;
+  background: #edf5ff;
+  color: #1769d2;
+  box-shadow: 0 0 0 3px rgba(49, 126, 231, 0.08);
+}
+
+.roleOptionActive span {
+  color: #1769d2;
+}
+
+.roleOptionActive small {
+  color: #5c7fae;
+}
+
+.roleOption:focus-visible {
+  outline: 3px solid rgba(49, 126, 231, 0.25);
+  outline-offset: 2px;
+}
+
+/* Mobile Account Selection */
+
+@media (max-width: 600px) {
+  .roleSelector {
+    gap: 7px;
+  }
+
+  .roleOption {
+    min-height: 95px;
+    padding: 10px 5px;
+  }
+
+  .roleOption span {
+    font-size: 11px;
+  }
+
+  .roleOption small {
+    font-size: 9px;
+  }
+}
