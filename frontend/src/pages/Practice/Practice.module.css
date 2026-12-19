@@ -36,7 +36,6 @@
 
   background: #eaf1ff;
   color: #2563eb;
-
   border-radius: 11px;
 
   display: flex;
@@ -50,9 +49,13 @@
 
 .statsGrid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
 }
+
+/* --------------------------------------------------
+   STATISTICS CARDS
+-------------------------------------------------- */
 
 .statCard {
   background: #ffffff;
@@ -126,7 +129,6 @@
   background: #eaf1ff;
   border: 1px solid #dbeafe;
   border-radius: 13px;
-
   padding: 24px;
 }
 
@@ -137,7 +139,6 @@
 
   background: #dbeafe;
   color: #2563eb;
-
   border-radius: 12px;
 
   display: flex;
@@ -171,7 +172,6 @@
 
   border: 1px solid #dbeafe;
   border-radius: 7px;
-
   padding: 7px 11px;
 
   font-size: 11px;
@@ -225,7 +225,6 @@
 
   padding: 0 12px;
   color: #94a3b8;
-
   box-sizing: border-box;
 }
 
@@ -266,7 +265,7 @@
 }
 
 /* --------------------------------------------------
-   PRACTICE TEST GRID
+   SUBJECT RECOMMENDATIONS GRID
 -------------------------------------------------- */
 
 .practiceGrid {
@@ -276,7 +275,7 @@
 }
 
 /* --------------------------------------------------
-   PRACTICE TEST CARD
+   SUBJECT RECOMMENDATION CARD
 -------------------------------------------------- */
 
 .practiceCard {
@@ -286,7 +285,6 @@
   background: #ffffff;
   border: 1px solid #e8edf5;
   border-radius: 13px;
-
   padding: 22px;
 
   transition: 0.2s ease;
@@ -302,7 +300,6 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-
   margin-bottom: 18px;
 }
 
@@ -361,10 +358,9 @@
 -------------------------------------------------- */
 
 .recommendedArea {
-  min-height: 42px;
-
   display: flex;
   align-items: center;
+  margin-top: 12px;
 }
 
 .recommendedBadge {
@@ -380,99 +376,6 @@
 
   font-size: 10px;
   font-weight: 600;
-}
-
-/* --------------------------------------------------
-   PRACTICE TEST DETAILS
--------------------------------------------------- */
-
-.testDetails {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-
-  border-top: 1px solid #e8edf5;
-
-  padding-top: 16px;
-  margin-top: auto;
-  margin-bottom: 18px;
-}
-
-.testDetails span {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-
-  color: #64748b;
-  font-size: 11px;
-}
-
-/* --------------------------------------------------
-   PRACTICE ACTION BUTTON
--------------------------------------------------- */
-
-.practiceButton {
-  width: 100%;
-
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-
-  background: #2563eb;
-  color: #ffffff;
-
-  border: none;
-  border-radius: 8px;
-
-  padding: 11px 14px;
-
-  font-size: 12px;
-  font-weight: 600;
-
-  cursor: pointer;
-  transition: 0.2s ease;
-}
-
-.practiceButton:hover {
-  background: #1d4ed8;
-}
-
-.practiceButton:focus-visible {
-  outline: 3px solid #93c5fd;
-  outline-offset: 3px;
-}
-
-/* --------------------------------------------------
-   ACTION MESSAGE
--------------------------------------------------- */
-
-.messageBox {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-
-  background: #eaf1ff;
-  border: 1px solid #dbeafe;
-  border-radius: 9px;
-
-  padding: 14px 16px;
-
-  color: #1e40af;
-  font-size: 12px;
-  line-height: 1.6;
-}
-
-.messageBox button {
-  background: transparent;
-  border: none;
-
-  color: #2563eb;
-  font-size: 22px;
-
-  cursor: pointer;
 }
 
 /* --------------------------------------------------
@@ -513,7 +416,6 @@
 
   border: none;
   border-radius: 8px;
-
   padding: 10px 15px;
 
   font-size: 12px;
@@ -542,10 +444,6 @@
 }
 
 @media (max-width: 1000px) {
-  .statsGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .sectionHeader {
     flex-direction: column;
     align-items: flex-start;

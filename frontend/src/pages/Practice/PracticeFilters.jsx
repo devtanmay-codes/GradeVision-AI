@@ -21,8 +21,8 @@ export default function PracticeFilters({
   return (
     <div className={styles.sectionHeader}>
       <div>
-        <h3>Available Practice Tests</h3>
-        <p>Explore subject-wise practice activities</p>
+        <h3>Subject Recommendations</h3>
+        <p>Explore subject-wise topics for academic improvement</p>
       </div>
 
       <div className={styles.filters}>
@@ -33,7 +33,7 @@ export default function PracticeFilters({
           <input
             type="text"
             placeholder="Search subjects..."
-            aria-label="Search practice tests"
+            aria-label="Search subjects"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />

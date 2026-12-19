@@ -6,14 +6,12 @@ import {
   ClipboardList,
   BookOpen,
   Brain,
-  Clock,
-  Play,
 } from "lucide-react";
 
 import styles from "./Practice.module.css";
 
 // --------------------------------------------------
-// SAMPLE PRACTICE TESTS
+// SAMPLE SUBJECT RECOMMENDATIONS
 // --------------------------------------------------
 
 export const practiceTests = [
@@ -21,8 +19,6 @@ export const practiceTests = [
     1,
     "Digital Security",
     "Cryptography & Network Security",
-    20,
-    25,
     "Medium",
     ShieldCheck,
     "blue",
@@ -33,8 +29,6 @@ export const practiceTests = [
     2,
     "Big Data",
     "Hadoop, HDFS & MapReduce",
-    15,
-    20,
     "Medium",
     Database,
     "purple",
@@ -45,8 +39,6 @@ export const practiceTests = [
     3,
     "Python Programming",
     "Python Fundamentals",
-    20,
-    25,
     "Easy",
     Code2,
     "green",
@@ -57,8 +49,6 @@ export const practiceTests = [
     4,
     "Data Science",
     "Machine Learning Fundamentals",
-    25,
-    30,
     "Hard",
     ChartNoAxesCombined,
     "orange",
@@ -69,8 +59,6 @@ export const practiceTests = [
     5,
     "Software Testing",
     "Testing Techniques & Methods",
-    15,
-    20,
     "Easy",
     ClipboardList,
     "blue",
@@ -81,48 +69,26 @@ export const practiceTests = [
     6,
     "R Programming",
     "Data Frames & Data Visualization",
-    20,
-    25,
     "Medium",
     BookOpen,
     "purple",
     false,
   ],
-].map(
-  ([
-    id,
-    subject,
-    topic,
-    questions,
-    duration,
-    difficulty,
-    icon,
-    color,
-    recommended,
-  ]) => ({
-    id,
-    subject,
-    topic,
-    questions,
-    duration,
-    difficulty,
-    icon,
-    color,
-    recommended,
-  }),
-);
+].map(([id, subject, topic, difficulty, icon, color, recommended]) => ({
+  id,
+  subject,
+  topic,
+  difficulty,
+  icon,
+  color,
+  recommended,
+}));
 
 // --------------------------------------------------
-// PRACTICE TEST CARDS COMPONENT
+// PRACTICE SUBJECT CARDS COMPONENT
 // --------------------------------------------------
 
-export default function PracticeTestCards({
-  filteredTests,
-  isStudent,
-  handlePractice,
-}) {
-  const ActionIcon = isStudent ? Play : ClipboardList;
-
+export default function PracticeTestCards({ filteredTests }) {
   return (
     <div className={styles.practiceGrid}>
       {filteredTests.map(
@@ -130,8 +96,6 @@ export default function PracticeTestCards({
           id,
           subject,
           topic,
-          questions,
-          duration,
           difficulty,
           icon: Icon,
           color,
@@ -145,7 +109,9 @@ export default function PracticeTestCards({
               </div>
 
               <span
-                className={`${styles.difficulty} ${styles[difficulty.toLowerCase()]}`}
+                className={`${styles.difficulty} ${
+                  styles[difficulty.toLowerCase()]
+                }`}
               >
                 {difficulty}
               </span>
@@ -156,38 +122,14 @@ export default function PracticeTestCards({
             <p>{topic}</p>
 
             {/* AI RECOMMENDATION BADGE */}
-            <div className={styles.recommendedArea}>
-              {recommended && (
+            {recommended && (
+              <div className={styles.recommendedArea}>
                 <span className={styles.recommendedBadge}>
                   <Brain size={13} />
                   AI Recommended
                 </span>
-              )}
-            </div>
-
-            {/* TEST DETAILS */}
-            <div className={styles.testDetails}>
-              <span>
-                <ClipboardList size={15} />
-                {questions} Questions
-              </span>
-
-              <span>
-                <Clock size={15} />
-                {duration} min
-              </span>
-            </div>
-
-            {/* PRACTICE ACTION BUTTON */}
-            <button
-              type="button"
-              className={styles.practiceButton}
-              onClick={() => handlePractice({ subject })}
-            >
-              <ActionIcon size={15} />
-
-              {isStudent ? "Start Practice" : "View Practice Test"}
-            </button>
+              </div>
+            )}
           </div>
         ),
       )}

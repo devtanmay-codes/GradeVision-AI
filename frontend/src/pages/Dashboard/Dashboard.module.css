@@ -51,9 +51,17 @@
 
 .statsGrid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
 }
+
+.studentGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* --------------------------------------------------
+   STATISTICS CARDS
+-------------------------------------------------- */
 
 .statCard {
   background: #ffffff;
@@ -121,15 +129,13 @@
 
 .contentGrid {
   display: grid;
-  grid-template-columns: 1.7fr 1fr;
-  gap: 20px;
+  grid-template-columns: 1fr;
 }
 
 /* --------------------------------------------------
-   PERFORMANCE CARD
+   QUICK OVERVIEW CARD
 -------------------------------------------------- */
 
-.performanceCard,
 .activityCard {
   background: #ffffff;
   border: 1px solid #e8edf5;
@@ -158,58 +164,13 @@
   margin: 0;
 }
 
-.period {
-  font-size: 10px;
-  color: #2563eb;
-  background: #eaf1ff;
-  padding: 7px 10px;
-  border-radius: 7px;
-}
-
-/* --------------------------------------------------
-   SIMPLE PERFORMANCE BAR CHART
--------------------------------------------------- */
-
-.chart {
-  height: 190px;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-around;
-
-  margin-top: 25px;
-  border-bottom: 1px solid #e8edf5;
-}
-
-.barGroup {
-  height: 100%;
-  width: 35px;
-
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 9px;
-}
-
-.bar {
-  width: 24px;
-  background: #3b82f6;
-  border-radius: 6px 6px 0 0;
-}
-
-.barGroup span {
-  font-size: 10px;
-  color: #94a3b8;
-  margin-bottom: -19px;
+.activitySubtitle {
+  margin-bottom: 23px;
 }
 
 /* --------------------------------------------------
    QUICK INFORMATION
 -------------------------------------------------- */
-
-.activitySubtitle {
-  margin-bottom: 23px;
-}
 
 .activityItem {
   display: flex;
@@ -259,6 +220,10 @@
   line-height: 1.6;
 }
 
+/* --------------------------------------------------
+   DEMO NOTE
+-------------------------------------------------- */
+
 .demoNote {
   font-size: 11px;
   color: #94a3b8;
@@ -272,11 +237,7 @@
 
 @media (max-width: 1000px) {
   .statsGrid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .contentGrid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

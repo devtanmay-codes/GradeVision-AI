@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 
 import { Plus, X } from "lucide-react";
 
@@ -50,19 +50,6 @@ const reports = [
       ["Predicted Performance", "82%"],
       ["Risk Level", "Low"],
       ["Performance Trend", "Positive"],
-    ],
-  },
-
-  {
-    id: 4,
-    name: "Practice Test Analysis",
-    category: "practice",
-    date: "2026-12-05",
-    details: [
-      ["Available Tests", "12"],
-      ["Completed Tests", "8"],
-      ["Pending Tests", "4"],
-      ["Average Score", "76%"],
     ],
   },
 
@@ -121,7 +108,8 @@ const descriptions = {
 
 function getCategoryName(categoryId) {
   return (
-    reportCategories.find((item) => item.id === categoryId)?.title || categoryId
+    reportCategories.find((item) => item?.id === categoryId)?.title ||
+    categoryId
   );
 }
 
@@ -181,6 +169,7 @@ function downloadReport(report) {
 
 export default function Reports({ user }) {
   const role = user?.role || "student";
+
   const isAdmin = role === "admin";
   const isStaff = isAdmin || role === "faculty";
 
@@ -193,7 +182,7 @@ export default function Reports({ user }) {
   // REPORT VISIBILITY AND FILTERS
   // --------------------------------------------------
 
-  const canView = (item) => !item.staffOnly || isStaff;
+  const canView = (item) => Boolean(item) && (!item.staffOnly || isStaff);
 
   const visibleCategories = reportCategories.filter(canView);
   const visibleReports = reports.filter(canView);
@@ -221,7 +210,7 @@ export default function Reports({ user }) {
 
   function handleGenerateReport() {
     setMessage(
-      "Custom report generation will be available after the backend and database are connected.",
+      "Custom report generation will be available after the reporting backend is connected.",
     );
   }
 
@@ -235,7 +224,8 @@ export default function Reports({ user }) {
       <div className={styles.pageHeading}>
         <div>
           <h2>Reports & Analytics</h2>
-          <p>{descriptions[role]}</p>
+
+          <p>{descriptions[role] || descriptions.student}</p>
         </div>
 
         {isAdmin && (

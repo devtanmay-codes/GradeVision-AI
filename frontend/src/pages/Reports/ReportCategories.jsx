@@ -2,7 +2,6 @@ import {
   GraduationCap,
   CalendarCheck,
   Brain,
-  Target,
   Users,
   AlertTriangle,
   ArrowRight,
@@ -37,14 +36,6 @@ export const reportCategories = [
     "Predicted results and performance insights.",
     Brain,
     "purple",
-  ],
-
-  [
-    "practice",
-    "Practice Performance",
-    "Practice test scores and improvement.",
-    Target,
-    "orange",
   ],
 
   [

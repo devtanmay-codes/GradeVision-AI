@@ -68,7 +68,7 @@ export default function RecentReports({
         </div>
       </div>
 
-      {/* INFORMATION MESSAGE FROM MAIN FILE */}
+      {/* INFORMATION MESSAGE */}
       {children}
 
       {/* REPORTS TABLE */}

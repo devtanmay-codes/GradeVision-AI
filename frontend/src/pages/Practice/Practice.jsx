@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 
 import { Target, Search } from "lucide-react";
 
@@ -13,9 +13,9 @@ import styles from "./Practice.module.css";
 // --------------------------------------------------
 
 const descriptions = {
-  admin: "Monitor practice activities across the college.",
+  admin: "Review academic improvement recommendations across the college.",
 
-  faculty: "Monitor practice activities for your assigned students.",
+  faculty: "Review recommended study areas for your assigned students.",
 
   student: "Strengthen your skills and improve academic performance.",
 };
@@ -26,11 +26,9 @@ const descriptions = {
 
 export default function Practice({ user }) {
   const role = user?.role || "student";
-  const isStudent = role === "student";
 
   const [search, setSearch] = useState("");
   const [difficulty, setDifficulty] = useState("all");
-  const [message, setMessage] = useState("");
 
   // --------------------------------------------------
   // SEARCH AND DIFFICULTY FILTER
@@ -46,18 +44,8 @@ export default function Practice({ user }) {
   );
 
   // --------------------------------------------------
-  // PRACTICE ACTIONS
+  // CLEAR FILTERS
   // --------------------------------------------------
-
-  function handlePractice(test) {
-    setMessage(
-      `${test.subject}: ${
-        isStudent
-          ? "Practice test functionality will be available after the question system is connected."
-          : "Test management functionality will be available after backend integration."
-      }`,
-    );
-  }
 
   function clearFilters() {
     setSearch("");
@@ -74,7 +62,7 @@ export default function Practice({ user }) {
       <div className={styles.pageHeading}>
         <div>
           <h2>Practice & Improvement</h2>
-          <p>{descriptions[role]}</p>
+          <p>{descriptions[role] || descriptions.student}</p>
         </div>
 
         <div className={styles.headingIcon}>
@@ -93,34 +81,15 @@ export default function Practice({ user }) {
         setDifficulty={setDifficulty}
       />
 
-      {/* ACTION MESSAGE */}
-      {message && (
-        <div className={styles.messageBox} role="status">
-          <span>{message}</span>
-
-          <button
-            type="button"
-            onClick={() => setMessage("")}
-            aria-label="Close message"
-          >
-            ×
-          </button>
-        </div>
-      )}
-
-      {/* PRACTICE TEST CARDS */}
-      <PracticeTestCards
-        filteredTests={filteredTests}
-        isStudent={isStudent}
-        handlePractice={handlePractice}
-      />
+      {/* SUBJECT RECOMMENDATION CARDS */}
+      <PracticeTestCards filteredTests={filteredTests} />
 
       {/* NO SEARCH RESULTS */}
       {filteredTests.length === 0 && (
         <div className={styles.emptyState}>
           <Search size={32} />
 
-          <h3>No Practice Tests Found</h3>
+          <h3>No Subjects Found</h3>
           <p>Try another subject name or difficulty level.</p>
 
           <button type="button" onClick={clearFilters}>

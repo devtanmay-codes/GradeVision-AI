@@ -1,7 +1,6 @@
 import { CalendarDays } from "lucide-react";
 
 import StatsCards from "./StatsCards";
-import PerformanceOverview from "./PerformanceOverview";
 import QuickOverview from "./QuickOverview";
 import RoleInfo from "./RoleInfo";
 
@@ -34,9 +33,8 @@ export default function Dashboard({ user }) {
       {/* STATISTICS CARDS */}
       <StatsCards role={role} />
 
-      {/* PERFORMANCE AND QUICK OVERVIEW */}
+      {/* QUICK OVERVIEW */}
       <div className={styles.contentGrid}>
-        <PerformanceOverview />
         <QuickOverview />
       </div>
 

@@ -1,41 +1,6 @@
-import {
-  ClipboardList,
-  Users,
-  TrendingUp,
-  Clock,
-  CheckCircle2,
-  ArrowUpRight,
-  Brain,
-} from "lucide-react";
+import { GraduationCap, Target, ArrowUpRight, Brain } from "lucide-react";
 
 import styles from "./Practice.module.css";
-
-// --------------------------------------------------
-// ROLE-BASED STATISTICS
-// --------------------------------------------------
-
-const statistics = {
-  admin: [
-    ["Total Practice Tests", "48", ClipboardList, "blue"],
-    ["Active Students", "856", Users, "green"],
-    ["Average Score", "74%", TrendingUp, "purple"],
-    ["Pending Assignments", "24", Clock, "orange"],
-  ],
-
-  faculty: [
-    ["Assigned Tests", "16", ClipboardList, "blue"],
-    ["Completed Submissions", "64", CheckCircle2, "green"],
-    ["Average Score", "72%", TrendingUp, "purple"],
-    ["Pending Submissions", "21", Clock, "orange"],
-  ],
-
-  student: [
-    ["Available Tests", "12", ClipboardList, "blue"],
-    ["Completed Tests", "8", CheckCircle2, "green"],
-    ["Average Score", "76%", TrendingUp, "purple"],
-    ["Pending Tests", "4", Clock, "orange"],
-  ],
-};
 
 // --------------------------------------------------
 // ROLE-BASED RECOMMENDATIONS
@@ -43,10 +8,10 @@ const statistics = {
 
 const recommendations = {
   admin:
-    "Sample performance analysis suggests additional practice activities in Digital Security and Big Data.",
+    "Sample performance analysis suggests additional academic focus on Digital Security and Big Data.",
 
   faculty:
-    "Sample class performance suggests assigning additional practice tests in Digital Security and Big Data.",
+    "Sample class performance suggests focusing on Digital Security and Big Data to improve student results.",
 
   student:
     "Based on your sample academic performance, focus on Digital Security and Big Data to improve your results.",
@@ -57,7 +22,13 @@ const recommendations = {
 // --------------------------------------------------
 
 export default function PracticeOverview({ role, practiceTests }) {
-  const stats = statistics[role] || statistics.student;
+  const recommendedSubjects = practiceTests.filter((test) => test.recommended);
+
+  // SUBJECT STATISTICS
+  const stats = [
+    ["Available Subjects", practiceTests.length, GraduationCap, "blue"],
+    ["Recommended Subjects", recommendedSubjects.length, Target, "purple"],
+  ];
 
   return (
     <>
@@ -87,14 +58,13 @@ export default function PracticeOverview({ role, practiceTests }) {
 
         <div className={styles.recommendationContent}>
           <h3>AI Recommended Practice</h3>
-          <p>{recommendations[role]}</p>
+
+          <p>{recommendations[role] || recommendations.student}</p>
 
           <div className={styles.recommendedSubjects}>
-            {practiceTests
-              .filter((test) => test.recommended)
-              .map((test) => (
-                <span key={test.id}>{test.subject}</span>
-              ))}
+            {recommendedSubjects.map((test) => (
+              <span key={test.id}>{test.subject}</span>
+            ))}
           </div>
         </div>
       </div>

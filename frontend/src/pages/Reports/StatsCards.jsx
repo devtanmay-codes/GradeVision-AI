@@ -1,10 +1,4 @@
-import {
-  Files,
-  GraduationCap,
-  Brain,
-  ClipboardList,
-  ArrowUpRight,
-} from "lucide-react";
+import { Files, GraduationCap, Brain, ArrowUpRight } from "lucide-react";
 
 import styles from "./Reports.module.css";
 
@@ -16,13 +10,12 @@ const statDefinitions = [
   ["Total Reports", Files, "blue"],
   ["Academic Reports", GraduationCap, "green"],
   ["Prediction Reports", Brain, "purple"],
-  ["Practice Reports", ClipboardList, "orange"],
 ];
 
 const statistics = {
-  admin: ["128", "56", "42", "30"],
-  faculty: ["36", "16", "12", "8"],
-  student: ["12", "5", "3", "4"],
+  admin: ["98", "56", "42"],
+  faculty: ["28", "16", "12"],
+  student: ["8", "5", "3"],
 };
 
 // --------------------------------------------------
