@@ -2,46 +2,85 @@ import {
   GraduationCap,
   CalendarCheck,
   TrendingUp,
-  ShieldCheck,
-  ArrowUpRight,
   AlertTriangle,
+  ArrowUpRight,
 } from "lucide-react";
 
 import styles from "./Performance.module.css";
 
-// ROLE-BASED PERFORMANCE STATISTICS
+// CALCULATE AVERAGE
 
-export const statistics = {
-  admin: [
-    ["Average Marks", "78.4%", GraduationCap, "blue"],
-    ["Average Attendance", "85.2%", CalendarCheck, "green"],
-    ["Predicted Average", "82%", TrendingUp, "purple"],
-    ["At-Risk Students", "42", AlertTriangle, "orange"],
-  ],
+function average(values) {
+  const valid = values.filter(Number.isFinite);
 
-  faculty: [
-    ["Class Average", "76.8%", GraduationCap, "blue"],
-    ["Class Attendance", "84.5%", CalendarCheck, "green"],
-    ["Predicted Average", "80%", TrendingUp, "purple"],
-    ["At-Risk Students", "8", AlertTriangle, "orange"],
-  ],
+  if (valid.length === 0) return "Unavailable";
 
-  student: [
-    ["Average Marks", "78.4%", GraduationCap, "blue"],
-    ["Attendance", "87.5%", CalendarCheck, "green"],
-    ["Predicted Score", "82%", TrendingUp, "purple"],
-    ["Risk Level", "Low", ShieldCheck, "green"],
-  ],
-};
+  const result = valid.reduce((sum, value) => sum + value, 0) / valid.length;
+
+  return `${result.toFixed(1)}%`;
+}
 
 // STATISTICS CARDS
 
-export default function StatsCards({ role }) {
-  const stats = statistics[role] || statistics.student;
+export default function StatsCards({ subjects = [] }) {
+  // Current academic marks out of 50, converted to percentage
+  const currentMarks = subjects.map((subject) => {
+    if (subject.internal_marks === null || subject.assignment_marks === null) {
+      return null;
+    }
+
+    return (subject.internal_marks + subject.assignment_marks) * 2;
+  });
+
+  // Calculate subject-wise attendance average
+  const attendance = subjects.map((subject) => subject.attendance_percentage);
+
+  // Average predicted total marks out of 100
+  const predictedMarks = subjects.map((subject) => subject.predicted_total);
+
+  // Count low or critical attendance warnings
+  const warnings = subjects.filter(
+    (subject) =>
+      subject.attendance_status === "Low" ||
+      subject.attendance_status === "Critical",
+  ).length;
+
+  const unknownAttendance = attendance.filter((value) => value === null).length;
+
+  const stats = [
+    [
+      "Current Marks Average",
+      average(currentMarks),
+      GraduationCap,
+      "blue",
+      `${currentMarks.filter(Number.isFinite).length}/${subjects.length} subjects`,
+    ],
+    [
+      "Mean Subject Attendance",
+      average(attendance),
+      CalendarCheck,
+      "green",
+      `${attendance.filter(Number.isFinite).length}/${subjects.length} subjects`,
+    ],
+    [
+      "Predicted Total Average",
+      average(predictedMarks),
+      TrendingUp,
+      "purple",
+      `${predictedMarks.filter(Number.isFinite).length}/${subjects.length} subjects`,
+    ],
+    [
+      "Attendance Warnings",
+      warnings,
+      AlertTriangle,
+      "orange",
+      `${unknownAttendance} unknown`,
+    ],
+  ];
 
   return (
     <div className={styles.statsGrid}>
-      {stats.map(([title, value, Icon, color]) => (
+      {stats.map(([title, value, Icon, color, detail]) => (
         <div className={styles.statCard} key={title}>
           <div className={styles.statTop}>
             <div className={`${styles.statIcon} ${styles[color]}`}>
@@ -53,6 +92,7 @@ export default function StatsCards({ role }) {
 
           <p>{title}</p>
           <h2>{value}</h2>
+          <small>{detail}</small>
         </div>
       ))}
     </div>

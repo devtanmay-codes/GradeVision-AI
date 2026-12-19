@@ -2,44 +2,67 @@ import { BookOpen } from "lucide-react";
 
 import styles from "./Performance.module.css";
 
-// SUBJECT PERFORMANCE DATA
-
-const subjects = [
-  ["Data Science", 85],
-  ["Python Programming", 90],
-  ["Big Data", 74],
-  ["Software Testing", 78],
-  ["Digital Security", 65],
-  ["R Programming", 78],
-];
-
 // SUBJECT PERFORMANCE COMPONENT
 
-export default function SubjectPerformance() {
+export default function SubjectPerformance({ subjects = [] }) {
   return (
     <div className={styles.contentCard}>
       <div className={styles.sectionHeader}>
         <div>
           <h3>Subject-wise Performance</h3>
-          <p>Academic performance across subjects</p>
+          <p>Predicted end-semester examination marks</p>
         </div>
 
         <BookOpen size={20} />
       </div>
 
       <div className={styles.subjectList}>
-        {subjects.map(([name, marks]) => (
-          <div className={styles.subjectItem} key={name}>
+        {subjects.map((subject) => (
+          <div className={styles.subjectItem} key={subject.subject}>
+            {/* SUBJECT AND PREDICTION */}
             <div className={styles.subjectInfo}>
-              <span>{name}</span>
-              <strong>{marks}%</strong>
+              <span>{subject.subject}</span>
+
+              <strong>
+                {subject.predicted_end_sem !== null
+                  ? `${subject.predicted_end_sem}/50`
+                  : "Insufficient data"}
+              </strong>
             </div>
 
-            <div className={styles.progressTrack}>
-              <div
-                className={styles.progressBar}
-                style={{ width: `${marks}%` }}
-              />
+            {/* PREDICTED PERFORMANCE BAR */}
+            {subject.predicted_end_sem !== null && (
+              <div className={styles.progressTrack}>
+                <div
+                  className={styles.progressBar}
+                  style={{
+                    width: `${subject.predicted_end_sem * 2}%`,
+                  }}
+                />
+              </div>
+            )}
+
+            {/* ACTUAL ACADEMIC RECORDS */}
+            <small>
+              Internal: {subject.internal_marks ?? "N/A"}/30
+              {" | "}
+              Assignment: {subject.assignment_marks ?? "N/A"}/20
+              {" | "}
+              Attendance:{" "}
+              {subject.attendance_percentage !== null
+                ? `${subject.attendance_percentage}%`
+                : "Unknown"}
+            </small>
+
+            <div>
+              <small>
+                Predicted Total:{" "}
+                {subject.predicted_total !== null
+                  ? `${subject.predicted_total}/100`
+                  : "Unavailable"}
+                {" | "}
+                {subject.prediction_status}
+              </small>
             </div>
           </div>
         ))}

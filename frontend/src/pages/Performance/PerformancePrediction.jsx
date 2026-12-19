@@ -1,36 +1,74 @@
-import { Brain, TrendingUp } from "lucide-react";
+import { Brain, CheckCircle2, AlertTriangle } from "lucide-react";
 
 import styles from "./Performance.module.css";
 
 // AI PERFORMANCE PREDICTION
 
-export default function PerformancePrediction({ predictedScore }) {
+export default function PerformancePrediction({
+  subjects = [],
+  surveyCompleted,
+}) {
+  const predictions = subjects
+    .map((subject) => subject.predicted_end_sem)
+    .filter(Number.isFinite);
+
+  const predictedScore =
+    predictions.length > 0
+      ? (
+          predictions.reduce((sum, value) => sum + value, 0) /
+          predictions.length
+        ).toFixed(2)
+      : null;
+
+  const provisional = subjects.some(
+    (subject) => subject.prediction_status !== "Available",
+  );
+
   return (
     <div className={styles.contentCard}>
       <div className={styles.sectionHeader}>
         <div>
           <h3>AI Performance Prediction</h3>
-          <p>Estimated academic performance</p>
+          <p>Linear Regression model</p>
         </div>
 
         <Brain size={22} />
       </div>
 
       <div className={styles.predictionSection}>
+        {/* PREDICTION SCORE */}
         <div className={styles.predictionCircle}>
-          <h2>{predictedScore}</h2>
-          <span>Predicted Score</span>
+          <h2>{predictedScore !== null ? `${predictedScore}/50` : "N/A"}</h2>
+
+          <span>Avg. Predicted End Sem</span>
         </div>
 
+        {/* PREDICTION STATUS */}
         <div className={styles.predictionStatus}>
-          <TrendingUp size={17} />
-          Positive Performance Trend
+          {provisional ? (
+            <AlertTriangle size={17} />
+          ) : (
+            <CheckCircle2 size={17} />
+          )}
+
+          {predictedScore === null
+            ? "Insufficient data"
+            : provisional
+              ? "Provisional Prediction"
+              : "Prediction Generated"}
         </div>
 
         <p>
-          This is an illustrative prediction. Actual predictions will be
-          generated using the machine learning model.
+          Prediction based on {predictions.length} of {subjects.length}{" "}
+          subjects.
         </p>
+
+        {surveyCompleted === false && (
+          <p>
+            Student survey is unavailable. Missing values are handled by the
+            prediction model.
+          </p>
+        )}
       </div>
     </div>
   );

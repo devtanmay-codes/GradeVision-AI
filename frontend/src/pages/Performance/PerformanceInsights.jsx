@@ -2,17 +2,19 @@ import { Brain } from "lucide-react";
 
 import styles from "./Performance.module.css";
 
-// AI INSIGHTS DATA
-
-const insights = [
-  "Digital Security requires additional attention and revision.",
-  "Regular practice in Big Data may help improve overall academic performance.",
-  "Maintaining consistent attendance and study hours may improve future results.",
-];
-
 // AI PERFORMANCE INSIGHTS
 
-export default function PerformanceInsights() {
+export default function PerformanceInsights({ subjects = [] }) {
+  // Collect actionable recommendations for each subject
+  const insights = subjects.flatMap((subject) =>
+    (subject.recommendations || [])
+      .filter(
+        (recommendation) =>
+          recommendation !== "Maintain consistent performance.",
+      )
+      .map((recommendation) => `${subject.subject}: ${recommendation}`),
+  );
+
   return (
     <div className={styles.insightsCard}>
       <div className={styles.insightsHeading}>
@@ -20,16 +22,27 @@ export default function PerformanceInsights() {
 
         <div>
           <h3>AI Performance Insights</h3>
-          <p>Sample academic recommendations</p>
+          <p>Personalised rule-based academic recommendations</p>
         </div>
       </div>
 
-      {insights.map((insight) => (
-        <div className={styles.insightItem} key={insight}>
+      {insights.length > 0 ? (
+        insights.map((insight, index) => (
+          <div className={styles.insightItem} key={index}>
+            <span className={styles.insightDot} />
+            <p>{insight}</p>
+          </div>
+        ))
+      ) : (
+        <div className={styles.insightItem}>
           <span className={styles.insightDot} />
-          <p>{insight}</p>
+
+          <p>
+            Maintain consistent attendance, assignment performance and
+            examination preparation.
+          </p>
         </div>
-      ))}
+      )}
     </div>
   );
 }

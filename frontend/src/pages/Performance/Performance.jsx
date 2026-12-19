@@ -1,4 +1,6 @@
-import StatsCards, { statistics } from "./StatsCards";
+import { useEffect, useState } from "react";
+
+import StatsCards from "./StatsCards";
 import SubjectPerformance from "./SubjectPerformance";
 import PerformancePrediction from "./PerformancePrediction";
 import PerformanceInsights from "./PerformanceInsights";
@@ -13,12 +15,91 @@ const descriptions = {
   student: "Track your academic progress and performance.",
 };
 
+// API HELPER
+
+async function fetchData(url, signal) {
+  const response = await fetch(url, {
+    credentials: "same-origin",
+    signal,
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Unable to load data.");
+  }
+
+  return data;
+}
+
 // PERFORMANCE PAGE
 
 export default function Performance({ user }) {
   const role = user?.role || "student";
-  const stats = statistics[role] || statistics.student;
-  const predictedScore = stats[2][1];
+
+  const [students, setStudents] = useState([]);
+  const [studentId, setStudentId] = useState("");
+  const [prediction, setPrediction] = useState(null);
+
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [predictionError, setPredictionError] = useState("");
+
+  // LOAD ACCESSIBLE STUDENTS
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    setLoading(true);
+    setError("");
+    setStudents([]);
+    setStudentId("");
+    setPrediction(null);
+
+    fetchData("/api/ml/students", controller.signal)
+      .then((data) => {
+        setStudents(data.students);
+        setStudentId(data.students[0]?.student_id || "");
+      })
+      .catch((err) => {
+        if (err.name !== "AbortError") {
+          setError(err.message);
+        }
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      });
+
+    return () => controller.abort();
+  }, [user?.id, role]);
+
+  // LOAD STUDENT PREDICTION
+
+  useEffect(() => {
+    if (!studentId) return;
+
+    const controller = new AbortController();
+
+    setPrediction(null);
+    setPredictionError("");
+
+    fetchData(
+      `/api/ml/predict/${encodeURIComponent(studentId)}`,
+      controller.signal,
+    )
+      .then(setPrediction)
+      .catch((err) => {
+        if (err.name !== "AbortError") {
+          setPredictionError(err.message);
+        }
+      });
+
+    return () => controller.abort();
+  }, [studentId, user?.id]);
+
+  const subjects = prediction?.subjects || [];
 
   return (
     <div className={styles.performance}>
@@ -29,26 +110,76 @@ export default function Performance({ user }) {
           <p>{descriptions[role]}</p>
         </div>
 
-        <div className={styles.period}>Current Semester</div>
+        <div className={styles.period}>MCA - Semester 1</div>
       </div>
 
-      {/* STATISTICS CARDS */}
-      <StatsCards role={role} />
+      {/* STUDENT SELECTOR - ADMIN AND FACULTY */}
+      {role !== "student" && students.length > 0 && (
+        <div style={{ marginBottom: "20px" }}>
+          <label htmlFor="student-select">Select Student:</label>
 
-      {/* SUBJECT PERFORMANCE AND AI PREDICTION */}
-      <div className={styles.contentGrid}>
-        <SubjectPerformance />
+          <select
+            id="student-select"
+            value={studentId}
+            onChange={(event) => {
+              setPrediction(null);
+              setStudentId(event.target.value);
+            }}
+            style={{
+              marginLeft: "12px",
+              padding: "10px",
+              borderRadius: "8px",
+            }}
+          >
+            {students.map((student) => (
+              <option key={student.student_id} value={student.student_id}>
+                {student.student_id} - {student.student_name}
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
 
-        <PerformancePrediction predictedScore={predictedScore} />
-      </div>
+      {/* LOADING AND ERROR MESSAGES */}
+      {loading ? (
+        <p>Loading student records...</p>
+      ) : error ? (
+        <p role="alert">{error}</p>
+      ) : students.length === 0 ? (
+        <p>No student records are assigned to your account.</p>
+      ) : predictionError ? (
+        <p role="alert">{predictionError}</p>
+      ) : !prediction || prediction.student_id !== studentId ? (
+        <p>Generating performance predictions...</p>
+      ) : (
+        <>
+          <h3 style={{ marginBottom: "16px" }}>
+            {prediction.student_name} ({prediction.student_id})
+          </h3>
 
-      {/* AI PERFORMANCE INSIGHTS */}
-      <PerformanceInsights />
+          {/* STATISTICS CARDS */}
+          <StatsCards subjects={subjects} />
 
-      {/* SAMPLE DATA DISCLAIMER */}
-      <p className={styles.demoNote}>
-        Currently displaying sample data for demonstration purposes.
-      </p>
+          {/* SUBJECT PERFORMANCE AND PREDICTION */}
+          <div className={styles.contentGrid}>
+            <SubjectPerformance subjects={subjects} />
+
+            <PerformancePrediction
+              subjects={subjects}
+              surveyCompleted={prediction.survey_completed}
+            />
+          </div>
+
+          {/* PERFORMANCE INSIGHTS */}
+          <PerformanceInsights subjects={subjects} />
+
+          {/* PROTOTYPE DISCLAIMER */}
+          <p className={styles.demoNote}>
+            Predictions are generated by the trained ML model using synthetic
+            student data.
+          </p>
+        </>
+      )}
     </div>
   );
 }
