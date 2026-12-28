@@ -1168,3 +1168,176 @@
     padding: 18px;
   }
 }
+
+/* Faculty access management: reuse existing Settings colors and spacing. */
+.accessHeading {
+  color: #172554;
+  font-size: 15px;
+  margin: 24px 0 10px;
+}
+.accessFieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.accessFilters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin: 20px 0 14px;
+}
+.assignmentCheck {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.assignmentCheckbox,
+.assignmentCheck input {
+  width: 16px;
+  height: 16px;
+  accent-color: #2563eb;
+  cursor: pointer;
+  vertical-align: middle;
+}
+.accessSaveBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+.accessSaveBar > span {
+  margin-right: auto;
+}
+.accessGrantList {
+  margin: 10px 0;
+  padding-left: 22px;
+  color: #334155;
+  line-height: 1.9;
+  font-size: 13px;
+}
+
+/* Phase 6: academic policy and study survey controls. */
+.liveSettingsToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: #64748b;
+  font-size: 12px;
+  margin: 18px 0 20px;
+}
+.liveSettingsToolbar button,
+.accessSaveBar button {
+  gap: 8px;
+}
+.liveField {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 4px;
+}
+.liveField input,
+.liveField select,
+.liveField textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: #172554;
+  background: #fff;
+  font: inherit;
+  font-weight: 400;
+  outline: none;
+}
+.liveField input,
+.liveField select {
+  min-height: 43px;
+}
+.liveField textarea {
+  resize: vertical;
+}
+.liveField input:focus,
+.liveField textarea:focus,
+.liveField select:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px #eaf1ff;
+}
+.primaryButton:disabled,
+.secondaryButton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.liveSettingsHint {
+  font-size: 12px;
+  color: #64748b;
+  line-height: 1.6;
+  margin: 10px 0 14px;
+}
+.liveSettingsError,
+.liveSettingsSuccess {
+  padding: 12px 14px;
+  font-size: 12px;
+  border-radius: 8px;
+  line-height: 1.6;
+  margin: 14px 0;
+}
+.liveSettingsError {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+.liveSettingsSuccess {
+  background: #eff6ff;
+  color: #1e40af;
+}
+.surveyStatusBox,
+.surveyTotal {
+  padding: 14px;
+  border: 1px solid #e8edf5;
+  border-radius: 9px;
+  background: #f8fafc;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0 12px;
+  font-size: 13px;
+  color: #172554;
+}
+.surveyStatusBox small,
+.surveyTable small {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  color: #64748b;
+  margin-top: 5px;
+}
+.surveyTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  color: #334155;
+}
+.surveyTable th,
+.surveyTable td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #e8edf5;
+  vertical-align: top;
+}
+.surveyTable th {
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 600;
+}

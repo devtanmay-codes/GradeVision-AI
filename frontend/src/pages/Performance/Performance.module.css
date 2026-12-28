@@ -353,3 +353,352 @@
     padding: 16px;
   }
 }
+
+/* Live academic records (same GradeVision palette as the prediction view). */
+.recordTabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 5px;
+  border: 1px solid #e8edf5;
+  border-radius: 11px;
+  background: #fff;
+  width: fit-content;
+}
+.recordTab,
+.recordTabActive {
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #64748b;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 11px 18px;
+  cursor: pointer;
+}
+.recordTabActive {
+  background: #eaf1ff;
+  color: #2563eb;
+}
+.predictionNotice {
+  color: #92400e;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: 10px;
+  padding: 13px 16px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.recordHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.recordHeader h3 {
+  margin: 0 0 7px;
+  color: #172554;
+  font-size: 16px;
+}
+.recordHeader p {
+  margin: 0;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.recordPermissions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.recordPermissions > span,
+.recordStatus {
+  display: inline-block;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 6px;
+}
+.recordGood {
+  background: #dcfce7;
+  color: #15803d;
+}
+.recordLow {
+  background: #fef3c7;
+  color: #a16207;
+}
+.recordCritical {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+.recordUnknown {
+  background: #f1f5f9;
+  color: #64748b;
+}
+.recordFilters,
+.recordFormGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin: 20px 0 16px;
+}
+.recordFilters label,
+.recordFormGrid label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 600;
+  min-width: 0;
+}
+.recordFilters input,
+.recordFilters select,
+.recordFormGrid input,
+.recordFormGrid select {
+  color: #172554;
+  border: 1px solid #dce4ef;
+  border-radius: 8px;
+  background: white;
+  padding: 10px 11px;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  font-weight: 400;
+}
+.recordFilters input:focus,
+.recordFilters select:focus,
+.recordFormGrid input:focus,
+.recordFormGrid select:focus {
+  outline: 2px solid #bfdbfe;
+  border-color: #60a5fa;
+}
+.recordFormGrid input:disabled {
+  background: #f8fafc;
+  color: #94a3b8;
+}
+.recordsTableWrapper {
+  border: 1px solid #e8edf5;
+  border-radius: 10px;
+  overflow-x: auto;
+  width: 100%;
+}
+.recordsTable {
+  border-collapse: collapse;
+  min-width: 820px;
+  width: 100%;
+}
+.recordsTable th {
+  text-align: left;
+  background: #f7f9fc;
+  color: #64748b;
+  font-size: 11px;
+  padding: 13px;
+  white-space: nowrap;
+  border-bottom: 1px solid #e8edf5;
+}
+.recordsTable td {
+  padding: 13px;
+  border-bottom: 1px solid #eef2f7;
+  color: #475569;
+  vertical-align: top;
+  font-size: 12px;
+}
+.recordsTable tr:last-child td {
+  border-bottom: 0;
+}
+.recordsTable td > strong {
+  color: #172554;
+  font-weight: 600;
+}
+.recordDetail {
+  display: block;
+  margin: 5px 0;
+  color: #64748b;
+  font-size: 10px;
+  line-height: 1.4;
+}
+.recordRowActions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+}
+.recordSecondary,
+.recordPrimary {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  border: 1px solid #dbe4f1;
+  background: #fff;
+  color: #475569;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.recordPrimary {
+  background: #2563eb;
+  color: #fff;
+  border-color: #2563eb;
+  padding: 10px 15px;
+}
+.recordSecondary:hover {
+  color: #2563eb;
+  border-color: #93c5fd;
+}
+.recordPrimary:hover {
+  background: #1d4ed8;
+}
+.recordPrimary:disabled,
+.recordSecondary:disabled,
+.recordIconButton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.recordHelp,
+.recordEmpty {
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 14px 0 0;
+}
+.recordSuccess,
+.recordError {
+  font-size: 12px;
+  line-height: 1.6;
+  border-radius: 8px;
+  padding: 12px;
+  margin: 14px 0;
+}
+.recordSuccess {
+  color: #166534;
+  background: #dcfce7;
+}
+.recordError {
+  color: #b91c1c;
+  background: #fef2f2;
+}
+.recordModalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.recordModal {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #fff;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 15px 50px rgba(15, 23, 42, 0.15);
+}
+.recordModalHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e8edf5;
+}
+.recordModalHeader h3 {
+  color: #172554;
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+.recordModalHeader p {
+  margin: 4px 0;
+  font-size: 12px;
+  color: #64748b;
+}
+.recordIconButton {
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  color: #64748b;
+  padding: 3px;
+}
+.recordPreview {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 8px;
+  background: #eff6ff;
+  padding: 13px;
+  color: #1e40af;
+  font-size: 12px;
+}
+.recordMarkGroup {
+  padding-top: 14px;
+}
+.recordMarkGroup h4 {
+  font-size: 13px;
+  color: #172554;
+  margin: 0;
+}
+.recordMarkGroup .recordFormGrid {
+  margin: 10px 0 8px;
+}
+.recordModalActions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 22px;
+}
+
+/* Enrollment-specific live prediction controls. */
+.predictionControls {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 14px;
+}
+.predictionSelect {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 600;
+  min-width: 0;
+  flex: 1;
+  max-width: 650px;
+}
+.predictionSelect select {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #dce4ef;
+  color: #172554;
+  background: #fff;
+  border-radius: 9px;
+  padding: 11px 12px;
+  font: inherit;
+  font-weight: 400;
+}
+.predictionStudent h3 {
+  color: #172554;
+  margin: 0 0 5px;
+  font-size: 17px;
+}
+.predictionStudent p {
+  color: #64748b;
+  font-size: 12px;
+  margin: 5px 0 0;
+}

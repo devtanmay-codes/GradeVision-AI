@@ -1,10 +1,8 @@
 import React, { useState } from "react";
-import { Info } from "lucide-react";
 
 import {
   FormField,
   SectionHeader,
-  InfoBox,
   SettingRow,
   SaveButton,
 } from "./SettingsComponents";
@@ -39,13 +37,6 @@ export default function AdministrationSettings({
   bindField,
   updateField,
 }) {
-  const [academicSettings, setAcademicSettings] = useState({
-    academicYear: "2026-2027",
-    semester: "1",
-    minimumAttendance: "75",
-    passingMarks: "40",
-  });
-
   const [systemSettings, setSystemSettings] = useState({
     institutionName: "",
     applicationName: "GradeVision AI",
@@ -57,75 +48,6 @@ export default function AdministrationSettings({
 
   return (
     <>
-      {/* ACADEMIC SETTINGS */}
-
-      {activeTab === "academic" && (
-        <div className={styles.contentCard}>
-          <SectionHeader
-            title="Academic Settings"
-            description="Configure academic rules and institutional requirements."
-          />
-
-          <form
-            onSubmit={(e) =>
-              previewSave(e, "Academic settings updated in this preview.")
-            }
-          >
-            <div className={styles.formGrid}>
-              <FormField
-                label="Academic Year"
-                type="text"
-                required
-                placeholder="2026-2027"
-                {...bindField(
-                  academicSettings,
-                  setAcademicSettings,
-                  "academicYear",
-                )}
-              />
-
-              <FormField label="Current Semester">
-                <select
-                  {...bindField(
-                    academicSettings,
-                    setAcademicSettings,
-                    "semester",
-                  )}
-                >
-                  {Array.from({ length: 8 }, (_, index) => (
-                    <option key={index + 1} value={index + 1}>
-                      Semester {index + 1}
-                    </option>
-                  ))}
-                </select>
-              </FormField>
-
-              {[
-                ["minimumAttendance", "Minimum Attendance (%)"],
-                ["passingMarks", "Passing Marks (%)"],
-              ].map(([key, label]) => (
-                <FormField
-                  key={key}
-                  label={label}
-                  type="number"
-                  min="0"
-                  max="100"
-                  required
-                  {...bindField(academicSettings, setAcademicSettings, key)}
-                />
-              ))}
-            </div>
-
-            <InfoBox icon={Info} size={21} title="Academic Configuration">
-              These values will be connected to academic analysis and
-              performance evaluation during backend development.
-            </InfoBox>
-
-            <SaveButton type="submit">Save Academic Settings</SaveButton>
-          </form>
-        </div>
-      )}
-
       {/* SYSTEM SETTINGS */}
 
       {activeTab === "system" && (

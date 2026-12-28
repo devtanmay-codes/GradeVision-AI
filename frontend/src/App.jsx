@@ -121,7 +121,7 @@ export default function App() {
   function renderPage() {
     switch (activePage.toLowerCase()) {
       case "dashboard":
-        return <Dashboard user={user} />;
+        return <Dashboard user={user} onNavigate={setActivePage} />;
 
       case "performance":
         return <Performance user={user} />;
@@ -136,7 +136,7 @@ export default function App() {
         return <Settings user={user} />;
 
       default:
-        return <Dashboard user={user} />;
+        return <Dashboard user={user} onNavigate={setActivePage} />;
     }
   }
 

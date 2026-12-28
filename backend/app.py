@@ -3,8 +3,13 @@ from contextlib import contextmanager
 from datetime import timedelta
 from functools import wraps
 from pathlib import Path
-from ml.load_data import load_data
-from ml.predict import predict_student
+from ml.live_predictions import register_prediction_routes
+from admin_users import register_admin_user_routes
+from faculty_access import register_faculty_access_routes
+from academic_records import register_academic_record_routes
+from dashboard import register_dashboard_routes
+from academic_policy import register_academic_policy_routes
+from study_surveys import register_survey_routes
 
 import mysql.connector
 from dotenv import load_dotenv
@@ -102,6 +107,12 @@ def initialize_database():
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
         """)
 
+        # Do not recreate demonstration accounts after an administrator edits
+        # their names or emails. Seed only a completely new user database.
+        db.execute("SELECT COUNT(*) AS n FROM users")
+        if db.fetchone()["n"] > 0:
+            return
+
         demo_users = [
             (
                 "GradeVision Administrator",
@@ -152,10 +163,30 @@ def initialize_database():
 def login_required(view):
     @wraps(view)
     def wrapped(*args, **kwargs):
-        if not session.get("user"):
-            return jsonify({
-                "message": "Please sign in to continue."
-            }), 401
+        original = session.get("user")
+        if not original:
+            return jsonify({"message": "Please sign in to continue."}), 401
+
+        # Check current account status for every protected request.
+        # Deactivation immediately blocks even a previously signed-in user.
+        try:
+            with get_db() as db:
+                db.execute(
+                    "SELECT id, name, email, role, is_active FROM users WHERE id = %s",
+                    (original.get("id"),)
+                )
+                current = db.fetchone()
+        except mysql.connector.Error:
+            app.logger.exception("Unable to validate account session")
+            return jsonify({"message": "Unable to verify your session."}), 503
+
+        if not current or not current["is_active"] or current["role"] != original["role"]:
+            session.clear()
+            return jsonify({"message": "Your session is no longer valid. Please sign in again."}), 401
+
+        refreshed = {**original, "name": current["name"], "email": current["email"]}
+        if refreshed != original:
+            session["user"] = refreshed
 
         return view(*args, **kwargs)
 
@@ -183,6 +214,16 @@ def role_required(*allowed_roles):
         return wrapped
 
     return decorator
+
+
+# Register administrator-only user management routes.
+register_admin_user_routes(app, get_db, role_required)
+register_faculty_access_routes(app, get_db, role_required)
+register_academic_record_routes(app, get_db, role_required)
+register_prediction_routes(app, get_db, role_required)
+register_dashboard_routes(app, get_db, role_required)
+register_academic_policy_routes(app, get_db, role_required)
+register_survey_routes(app, get_db, role_required)
 
 
 # --------------------------------------------------
@@ -390,48 +431,6 @@ def logout():
 
 
 # --------------------------------------------------
-# STUDENT DASHBOARD
-# Only Student accounts can access.
-# --------------------------------------------------
-
-@app.get("/api/student/dashboard")
-@role_required("student")
-def student_dashboard():
-    return jsonify({
-        "message": "Welcome to the Student Dashboard.",
-        "user": session["user"]
-    }), 200
-
-
-# --------------------------------------------------
-# STAFF DASHBOARD
-# Only Faculty accounts can access.
-# --------------------------------------------------
-
-@app.get("/api/staff/dashboard")
-@role_required("faculty")
-def staff_dashboard():
-    return jsonify({
-        "message": "Welcome to the Staff Dashboard.",
-        "user": session["user"]
-    }), 200
-
-
-# --------------------------------------------------
-# ADMIN DASHBOARD
-# Only Admin accounts can access.
-# --------------------------------------------------
-
-@app.get("/api/admin/dashboard")
-@role_required("admin")
-def admin_dashboard():
-    return jsonify({
-        "message": "Welcome to the Admin Dashboard.",
-        "user": session["user"]
-    }), 200
-
-
-# --------------------------------------------------
 # SERVE REACT FRONTEND
 # --------------------------------------------------
 
@@ -470,136 +469,6 @@ def frontend_fallback(path):
     }), 404
 
 
-
-# --------------------------------------------------
-# MACHINE LEARNING APIs
-# --------------------------------------------------
-
-# FACULTY ASSIGNMENTS
-
-FACULTY_ASSIGNMENTS = {
-    "faculty@gradevision.ai": [
-        "ST001",
-        "ST002",
-        "ST003",
-        "ST010",
-        "ST012"
-    ]
-}
-
-
-# IDENTIFY AUTHORIZED STUDENTS
-
-def get_allowed_students():
-
-    user = session["user"]
-
-    role = user["role"]
-    email = user["email"].strip().lower()
-
-    # Admin: All students
-    if role == "admin":
-        return None
-
-    # Faculty: Assigned students only
-    if role == "faculty":
-        return FACULTY_ASSIGNMENTS.get(email, [])
-
-    # Student: Match email with Excel dataset
-    if role == "student":
-
-        students = load_data()["Students"]
-
-        matching_student = students[
-            students["email"].str.strip().str.lower() == email
-        ]
-
-        if len(matching_student) == 1:
-            return matching_student["student_id"].tolist()
-
-        return []
-
-    return []
-
-
-# Get accessible students
-@app.get("/api/ml/students")
-@login_required
-def ml_students():
-
-    try:
-        students = load_data()["Students"]
-
-        allowed = get_allowed_students()
-
-        if allowed is not None:
-            students = students[
-                students["student_id"].isin(allowed)
-            ]
-
-        return jsonify({
-            "students": students[
-                ["student_id", "student_name"]
-            ].to_dict(orient="records")
-        }), 200
-
-    except Exception:
-        app.logger.exception("Unable to load student dataset")
-
-        return jsonify({
-            "message": "Unable to load student records."
-        }), 500
-
-
-# Generate individual student prediction
-@app.get("/api/ml/predict/<student_id>")
-@login_required
-def ml_prediction(student_id):
-
-    student_id = student_id.strip().upper()
-
-    allowed = get_allowed_students()
-
-    # Prevent unauthorized student access
-    if allowed is not None and student_id not in allowed:
-        return jsonify({
-            "message": "You cannot access this student's records."
-        }), 403
-
-    try:
-
-        result = predict_student(student_id)
-
-        return jsonify(result), 200
-
-    except FileNotFoundError:
-
-        return jsonify({
-            "message": "ML model or dataset not found."
-        }), 503
-
-    except ValueError as error:
-
-        if str(error) == "Student not found.":
-            return jsonify({
-                "message": "Student not found."
-            }), 404
-
-        app.logger.exception("Prediction data error")
-
-        return jsonify({
-            "message": "Invalid prediction data."
-        }), 500
-
-    except Exception:
-
-        app.logger.exception("Machine learning prediction failed")
-
-        return jsonify({
-            "message": "Unable to generate prediction."
-        }), 500
-
-    
 
 # --------------------------------------------------
 # START APPLICATION

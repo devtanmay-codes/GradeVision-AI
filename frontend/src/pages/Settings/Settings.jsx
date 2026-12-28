@@ -7,6 +7,7 @@ import {
   Users,
   KeyRound,
   GraduationCap,
+  ClipboardList,
   History,
   Settings as SettingsIcon,
   X,
@@ -16,29 +17,13 @@ import {
 
 import AccountSettings from "./AccountSettings";
 import UserManagement from "./UserManagement";
-import FacultyPermissions from "./FacultyPermissions";
+import FacultyPermissions, { FacultyAccessSummary } from "./FacultyPermissions";
 import AdministrationSettings from "./AdministrationSettings";
+import AcademicSettings from "./AcademicSettings";
+import StudySurveys from "./StudySurveys";
 import ActivityLogs from "./ActivityLogs";
 
 import styles from "./Settings.module.css";
-
-// --------------------------------------------------
-// SAMPLE USERS
-// --------------------------------------------------
-
-const initialUsers = [
-  [1, "Administrator", "admin@gradevision.ai", "admin"],
-  [2, "Faculty Member 1", "faculty@gradevision.ai", "faculty"],
-  [3, "Faculty Member 2", "faculty2@gradevision.ai", "faculty"],
-  [4, "Student 1", "student1@gradevision.ai", "student"],
-  [5, "Student 2", "student2@gradevision.ai", "student"],
-].map(([id, name, email, role]) => ({
-  id,
-  name,
-  email,
-  role,
-  active: true,
-}));
 
 // --------------------------------------------------
 // SETTINGS NAVIGATION
@@ -50,7 +35,9 @@ const settingsTabs = [
   ["notifications", "Notifications", Bell],
   ["users", "User Management", Users, true],
   ["permissions", "Faculty Permissions", KeyRound, true],
+  ["my-access", "My Access", KeyRound, "faculty"],
   ["academic", "Academic Settings", GraduationCap, true],
+  ["surveys", "Study Surveys", ClipboardList],
   ["activity", "Activity Logs", History, true],
   ["system", "System Settings", SettingsIcon, true],
 ];
@@ -94,26 +81,11 @@ export default function Settings({ user }) {
   const [messageType, setMessageType] = useState("success");
 
   // --------------------------------------------------
-  // SHARED USER STATE
-  // --------------------------------------------------
-
-  const [users, setUsers] = useState(initialUsers);
-
-  // --------------------------------------------------
-  // SHARED FACULTY PERMISSIONS STATE
-  // --------------------------------------------------
-
-  const [facultyPermissions, setFacultyPermissions] = useState({
-    2: ["create_students", "manage_attendance", "manage_marks", "view_reports"],
-    3: ["view_reports", "manage_practice"],
-  });
-
-  // --------------------------------------------------
   // ROLE-BASED TAB VISIBILITY
   // --------------------------------------------------
 
-  const visibleTabs = settingsTabs.filter(
-    ([, , , adminOnly]) => !adminOnly || isAdmin,
+  const visibleTabs = settingsTabs.filter(([, , , restriction]) =>
+    restriction === "faculty" ? role === "faculty" : !restriction || isAdmin,
   );
 
   const MessageIcon = messageType === "error" ? Info : CheckCircle2;
@@ -223,30 +195,28 @@ export default function Settings({ user }) {
             updateField={updateField}
           />
 
-          {/* USER MANAGEMENT */}
+          {/* USER MANAGEMENT - connected to the database */}
+          {isAdmin && activeTab === "users" && (
+            <UserManagement
+              isAdmin={isAdmin}
+              showMessage={showMessage}
+              bindField={bindField}
+            />
+          )}
 
-          <UserManagement
-            activeTab={activeTab}
-            isAdmin={isAdmin}
-            users={users}
-            setUsers={setUsers}
-            setFacultyPermissions={setFacultyPermissions}
-            showMessage={showMessage}
-            bindField={bindField}
-          />
+          {/* Live faculty access management */}
+          {isAdmin && activeTab === "permissions" && (
+            <FacultyPermissions showMessage={showMessage} />
+          )}
 
-          {/* FACULTY PERMISSIONS */}
+          {role === "faculty" && activeTab === "my-access" && (
+            <FacultyAccessSummary />
+          )}
 
-          <FacultyPermissions
-            activeTab={activeTab}
-            isAdmin={isAdmin}
-            users={users}
-            facultyPermissions={facultyPermissions}
-            setFacultyPermissions={setFacultyPermissions}
-            showMessage={showMessage}
-          />
+          {isAdmin && activeTab === "academic" && <AcademicSettings />}
+          {activeTab === "surveys" && <StudySurveys role={role} />}
 
-          {/* ACADEMIC AND SYSTEM SETTINGS */}
+          {/* SYSTEM SETTINGS */}
 
           <AdministrationSettings
             activeTab={activeTab}
@@ -265,8 +235,9 @@ export default function Settings({ user }) {
       {/* SAMPLE DATA DISCLAIMER */}
 
       <p className={styles.demoNote}>
-        Settings are currently running in frontend demonstration mode. Changes
-        are not saved to the database.
+        User Management, Faculty Access, Academic Settings and Study Surveys are
+        connected to MySQL. Profile, security, notifications, activity logs and
+        system settings remain in preview mode.
       </p>
     </div>
   );

@@ -52,7 +52,13 @@ export default function PerformancePrediction({
           )}
 
           {predictedScore === null
-            ? "Insufficient data"
+            ? subjects.length > 0 &&
+              subjects.every(
+                (subject) =>
+                  subject.prediction_status === "Model not applicable",
+              )
+              ? "Model not applicable"
+              : "Insufficient data"
             : provisional
               ? "Provisional Prediction"
               : "Prediction Generated"}
@@ -65,8 +71,8 @@ export default function PerformancePrediction({
 
         {surveyCompleted === false && (
           <p>
-            Student survey is unavailable. Missing values are handled by the
-            prediction model.
+            Student survey is incomplete or unavailable. Predictions with
+            missing inputs are provisional.
           </p>
         )}
       </div>

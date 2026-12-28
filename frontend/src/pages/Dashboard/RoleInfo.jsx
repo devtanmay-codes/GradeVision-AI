@@ -1,30 +1,37 @@
+import { ArrowRight } from "lucide-react";
 import styles from "./Dashboard.module.css";
 
 const roleInformation = {
   admin: [
-    "College Overview",
-    "Monitor overall academic activities and student performance across the college.",
+    "Academic Records & AI Predictions",
+    "Review academic records across the college or generate live performance predictions.",
   ],
-
   faculty: [
-    "My Assigned Classes",
-    "Monitor your assigned students and their academic progress.",
+    "Academic Records & AI Predictions",
+    "Review your assigned student-subject records and live performance predictions.",
   ],
-
   student: [
-    "My Academic Journey",
-    "Track your academic progress and explore ways to improve your performance.",
+    "My Academic Progress",
+    "View your academic records and AI performance predictions.",
   ],
 };
 
-export default function RoleInfo({ role }) {
+export default function RoleInfo({ role, onNavigate }) {
   const [roleTitle, roleDescription] =
     roleInformation[role] || roleInformation.student;
-
   return (
-    <div className={styles.roleInfo}>
-      <h3>{roleTitle}</h3>
-      <p>{roleDescription}</p>
+    <div className={`${styles.roleInfo} ${styles.roleAction}`}>
+      <div>
+        <h3>{roleTitle}</h3>
+        <p>{roleDescription}</p>
+      </div>
+      <button
+        type="button"
+        className={styles.dashboardButton}
+        onClick={() => onNavigate?.("Performance")}
+      >
+        Open Performance <ArrowRight size={15} />
+      </button>
     </div>
   );
 }

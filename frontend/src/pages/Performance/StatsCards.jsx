@@ -23,13 +23,16 @@ function average(values) {
 // STATISTICS CARDS
 
 export default function StatsCards({ subjects = [] }) {
-  // Current academic marks out of 50, converted to percentage
+  // Current academic marks as a percentage of the assessment maximum.
   const currentMarks = subjects.map((subject) => {
     if (subject.internal_marks === null || subject.assignment_marks === null) {
       return null;
     }
 
-    return (subject.internal_marks + subject.assignment_marks) * 2;
+    const maximum = subject.internal_max + subject.assignment_max;
+    return maximum > 0
+      ? ((subject.internal_marks + subject.assignment_marks) * 100) / maximum
+      : null;
   });
 
   // Calculate subject-wise attendance average

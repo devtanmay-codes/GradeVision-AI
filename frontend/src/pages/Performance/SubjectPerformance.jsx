@@ -18,7 +18,10 @@ export default function SubjectPerformance({ subjects = [] }) {
 
       <div className={styles.subjectList}>
         {subjects.map((subject) => (
-          <div className={styles.subjectItem} key={subject.subject}>
+          <div
+            className={styles.subjectItem}
+            key={subject.subject_id || subject.subject}
+          >
             {/* SUBJECT AND PREDICTION */}
             <div className={styles.subjectInfo}>
               <span>{subject.subject}</span>
@@ -26,7 +29,7 @@ export default function SubjectPerformance({ subjects = [] }) {
               <strong>
                 {subject.predicted_end_sem !== null
                   ? `${subject.predicted_end_sem}/50`
-                  : "Insufficient data"}
+                  : subject.prediction_status || "Insufficient data"}
               </strong>
             </div>
 
@@ -44,9 +47,10 @@ export default function SubjectPerformance({ subjects = [] }) {
 
             {/* ACTUAL ACADEMIC RECORDS */}
             <small>
-              Internal: {subject.internal_marks ?? "N/A"}/30
+              Internal: {subject.internal_marks ?? "N/A"}/{subject.internal_max}
               {" | "}
-              Assignment: {subject.assignment_marks ?? "N/A"}/20
+              Assignment: {subject.assignment_marks ?? "N/A"}/
+              {subject.assignment_max}
               {" | "}
               Attendance:{" "}
               {subject.attendance_percentage !== null
