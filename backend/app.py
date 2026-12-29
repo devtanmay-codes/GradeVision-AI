@@ -10,6 +10,7 @@ from academic_records import register_academic_record_routes
 from dashboard import register_dashboard_routes
 from academic_policy import register_academic_policy_routes
 from study_surveys import register_survey_routes
+from academic_reports import register_report_routes
 
 import mysql.connector
 from dotenv import load_dotenv
@@ -224,6 +225,7 @@ register_prediction_routes(app, get_db, role_required)
 register_dashboard_routes(app, get_db, role_required)
 register_academic_policy_routes(app, get_db, role_required)
 register_survey_routes(app, get_db, role_required)
+register_report_routes(app, get_db, role_required)
 
 
 # --------------------------------------------------
