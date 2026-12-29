@@ -83,28 +83,27 @@ export default function LandingPage({ onLoginSuccess }) {
         <div className={styles.gridTexture} />
 
         <div className={styles.heroInner}>
-          <div className={styles.brandLockup}>
-            <img
-              className={styles.brandLogo}
-              src={logo}
-              alt="GradeVision AI - Predict. Analyze. Improve."
-            />
+          <div className={styles.heroCopy}>
+            <div className={styles.brandLockup}>
+              <img
+                className={styles.brandLogo}
+                src={logo}
+                alt="GradeVision AI - Predict. Analyze. Improve."
+              />
+            </div>
+
+            <p className={styles.eyebrow}>
+              <span className={styles.eyebrowDot} />
+              STUDENT PERFORMANCE PREDICTION SYSTEM
+            </p>
+
+            <h1>Ready to Transform Your Academic Journey?</h1>
+
+            <p className={styles.heroDescription}>
+              Sign in to explore academic insights, track progress and make
+              informed decisions with GradeVision AI.
+            </p>
           </div>
-
-          <p className={styles.eyebrow}>
-            <span className={styles.eyebrowDot} />
-            STUDENT PERFORMANCE PREDICTION SYSTEM
-          </p>
-
-          <h1>
-            Ready to Transform
-            <br className={styles.desktopBreak} /> Your Academic Journey?
-          </h1>
-
-          <p className={styles.heroDescription}>
-            Sign in to explore academic insights, track progress and make
-            informed decisions with GradeVision AI.
-          </p>
 
           <div className={styles.loginCard}>
             {user ? (
@@ -176,8 +175,6 @@ export default function LandingPage({ onLoginSuccess }) {
                       <GraduationCap size={21} />
 
                       <span>Student</span>
-
-                      <small>Student portal</small>
                     </button>
 
                     {/* STAFF ACCOUNT */}
@@ -196,8 +193,6 @@ export default function LandingPage({ onLoginSuccess }) {
                       <BriefcaseBusiness size={21} />
 
                       <span>Staff Member</span>
-
-                      <small>Staff portal</small>
                     </button>
 
                     {/* ADMIN ACCOUNT */}
@@ -216,8 +211,6 @@ export default function LandingPage({ onLoginSuccess }) {
                       <ShieldCheck size={21} />
 
                       <span>Admin</span>
-
-                      <small>Admin portal</small>
                     </button>
                   </div>
 
@@ -330,12 +323,6 @@ export default function LandingPage({ onLoginSuccess }) {
                 </div>
               </>
             )}
-          </div>
-
-          <div className={styles.heroFooter}>
-            <span>GRADEVISION AI</span>
-            <i />
-            <span>PREDICT. ANALYZE. IMPROVE.</span>
           </div>
         </div>
       </section>

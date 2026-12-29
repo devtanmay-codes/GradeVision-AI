@@ -1,6 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
 
-/* Basic Settings */
 :global(*) {
   box-sizing: border-box;
 }
@@ -20,21 +19,22 @@
   cursor: pointer;
 }
 
+/* Center the entire landscape panel; allow natural scrolling on short screens. */
 .pageShell {
   min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 34px 24px 18px;
-  overflow: hidden;
+  padding: clamp(16px, 3vh, 28px) 24px;
   position: relative;
+  overflow-x: clip;
   font-family: "DM Sans", sans-serif;
   color: #10234b;
-  background: linear-gradient(145deg, #fbfdff, #f1f6ff, #ffffff);
+  background: linear-gradient(145deg, #fbfdff, #f0f5ff 55%, #fff);
 }
 
-/* Background Effects */
 .ambient {
   position: fixed;
   border-radius: 50%;
@@ -59,137 +59,145 @@
   bottom: -160px;
 }
 
-/* Main Panel */
+/* One wide surface, with a slanted edge separating the two areas. */
 .heroPanel {
-  width: min(100%, 1100px);
-  min-height: 820px;
+  width: min(100%, 1120px);
   position: relative;
+  isolation: isolate;
   overflow: hidden;
-  border-radius: 30px;
-  border: 1px solid rgba(61, 126, 226, 0.2);
-  background: linear-gradient(145deg, #ffffff, #f5f9ff, #edf4ff);
-  box-shadow: 0 28px 80px rgba(25, 67, 128, 0.13);
-}
-
-.gridTexture {
-  position: absolute;
-  inset: 0;
-  opacity: 0.55;
-  background-image:
-    linear-gradient(rgba(48, 116, 207, 0.075) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(48, 116, 207, 0.075) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: linear-gradient(to bottom, black, transparent 83%);
+  border-radius: 26px;
+  border: 1px solid #dbe5f6;
+  background: #fff;
+  box-shadow: 0 24px 65px rgba(25, 67, 128, 0.12);
 }
 
 .heroPanel::before,
 .heroPanel::after {
   content: "";
   position: absolute;
-  border: 1px solid rgba(45, 115, 218, 0.13);
-  border-radius: 50%;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
 }
 
 .heroPanel::before {
-  width: 560px;
-  height: 560px;
-  top: -340px;
-  left: calc(50% - 280px);
+  background: linear-gradient(145deg, #f8fbff 0%, #e8f1ff 64%, #e3e8ff 100%);
+  clip-path: polygon(0 0, 53% 0, 44% 100%, 0 100%);
 }
 
 .heroPanel::after {
-  width: 720px;
-  height: 720px;
-  top: -420px;
-  left: calc(50% - 360px);
+  background: linear-gradient(180deg, #acc8fa, #c2b9f5);
+  opacity: 0.65;
+  clip-path: polygon(53% 0, 53.25% 0, 44.25% 100%, 44% 100%);
 }
 
-/* Main Content */
+.gridTexture {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  clip-path: polygon(0 0, 53% 0, 44% 100%, 0 100%);
+  background-image:
+    linear-gradient(rgba(48, 116, 207, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(48, 116, 207, 0.07) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(145deg, transparent 10%, #000 100%);
+}
+
 .heroInner {
   position: relative;
   z-index: 1;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
   align-items: center;
-  padding: 44px 22px 32px;
-  text-align: center;
+  gap: clamp(65px, 8vw, 100px);
+  padding: clamp(32px, 4vw, 52px);
 }
 
-/* Logo */
+.heroCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  min-width: 0;
+}
+
 .brandLockup {
   display: flex;
-  justify-content: center;
   align-items: center;
-  margin: 0 auto 10px;
+  margin: 0 0 28px;
 }
 
 .brandLogo {
-  width: 205px;
-  height: 137px;
-  object-fit: contain;
   display: block;
+  width: min(235px, 100%);
+  height: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
 }
 
-/* Heading */
 .eyebrow {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 9px;
-  margin: 0 0 13px;
+  margin: 0 0 12px;
   color: #2865b9;
   font-size: 10px;
   font-weight: 800;
-  letter-spacing: 0.17em;
+  line-height: 1.6;
+  letter-spacing: 0.12em;
 }
 
 .eyebrowDot {
-  width: 7px;
+  flex: 0 0 7px;
   height: 7px;
   border-radius: 50%;
   background: #1685ed;
   box-shadow: 0 0 0 4px rgba(22, 133, 237, 0.12);
 }
 
-.heroInner h1 {
+.heroCopy h1 {
   font-family: "Manrope", sans-serif;
-  font-size: clamp(30px, 4vw, 43px);
+  font-size: clamp(29px, 3.5vw, 43px);
   font-weight: 800;
-  line-height: 1.15;
+  line-height: 1.16;
   letter-spacing: -0.045em;
   color: #11234b;
   margin: 0;
+  max-width: 440px;
 }
 
 .heroDescription {
-  max-width: 510px;
-  color: #657693;
+  max-width: 370px;
+  color: #536780;
   font-size: 14px;
-  line-height: 1.7;
-  margin: 13px 0 25px;
+  line-height: 1.75;
+  margin: 17px 0 0;
 }
 
-/* Login Card */
+/* Login form lives on the right, without a second oversized card. */
 .loginCard {
-  width: min(100%, 440px);
-  padding: 29px 31px 23px;
+  width: min(100%, 430px);
+  min-width: 0;
+  justify-self: center;
   text-align: left;
-  background: rgba(255, 255, 255, 0.96);
-  border: 1px solid #dce8fb;
-  border-radius: 20px;
-  box-shadow: 0 20px 55px rgba(32, 78, 145, 0.13);
-  backdrop-filter: blur(14px);
+  background: #fff;
 }
 
 .cardHeading {
   display: flex;
   align-items: flex-start;
-  gap: 13px;
-  margin-bottom: 23px;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.cardHeading > div {
+  min-width: 0;
 }
 
 .cardIcon {
-  width: 40px;
-  height: 40px;
+  width: 41px;
+  height: 41px;
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -209,50 +217,104 @@
 .cardHeading h2,
 .signedInState h2 {
   font-family: "Manrope", sans-serif;
-  font-size: 21px;
-  font-weight: 700;
+  font-size: 24px;
+  font-weight: 800;
   color: #12244a;
-  margin: 0 0 4px;
+  margin: 0 0 5px;
   letter-spacing: -0.03em;
+  line-height: 1.25;
 }
 
 .cardDescription {
   margin: 0;
-  color: #71809a;
+  color: #66758e;
   font-size: 12px;
   line-height: 1.5;
 }
 
-/* Input Fields */
 .fieldLabel {
   display: block;
   color: #263c60;
   font-size: 12px;
   font-weight: 700;
-  margin-bottom: 8px;
+  margin-bottom: 7px;
 }
 
 .passwordLabel {
-  margin-top: 17px;
+  margin-top: 14px;
+}
+
+.roleSelector {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin-bottom: 17px;
+}
+
+.roleOption {
+  min-height: 70px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 6px;
+  border: 1px solid #dce5f2;
+  border-radius: 11px;
+  background: #fbfdff;
+  color: #6e809f;
+  text-align: center;
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.roleOption span {
+  color: #263c60;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.roleOption:hover {
+  border-color: #75a7ed;
+  background: #f5f9ff;
+}
+
+.roleOptionActive {
+  border-color: #4388ed;
+  background: #edf5ff;
+  color: #1769d2;
+  box-shadow: 0 0 0 2px rgba(49, 126, 231, 0.09);
+}
+
+.roleOptionActive span {
+  color: #1769d2;
 }
 
 .inputWrap {
-  height: 49px;
+  height: 45px;
   display: flex;
   align-items: center;
-  gap: 11px;
-  padding: 0 14px;
+  gap: 10px;
+  padding: 0 13px;
   border: 1px solid #dce5f2;
-  border-radius: 11px;
+  border-radius: 10px;
   color: #3974c4;
   background: #fbfdff;
-  transition: 0.2s;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.inputWrap > svg {
+  flex-shrink: 0;
 }
 
 .inputWrap:focus-within {
   border-color: #4388ed;
   background: white;
-  box-shadow: 0 0 0 4px rgba(49, 126, 231, 0.1);
+  box-shadow: 0 0 0 3px rgba(49, 126, 231, 0.12);
 }
 
 .inputWrap input {
@@ -266,26 +328,26 @@
 }
 
 .inputWrap input::placeholder {
-  color: #a0acc0;
+  color: #8190a9;
 }
 
-/* Password Visibility */
 .visibilityButton {
+  flex-shrink: 0;
   display: grid;
   place-items: center;
   border: 0;
   background: transparent;
-  color: #8493aa;
-  padding: 3px;
+  color: #71819c;
+  padding: 4px;
 }
 
-/* Form Options */
 .formOptions {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  margin: 17px 0 20px;
+  margin: 14px 0 17px;
 }
 
 .rememberOption {
@@ -293,13 +355,13 @@
   align-items: center;
   gap: 7px;
   color: #61718d;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .rememberOption input {
   accent-color: #1769d2;
-  width: 14px;
-  height: 14px;
+  width: 15px;
+  height: 15px;
   margin: 0;
 }
 
@@ -307,7 +369,7 @@
   border: 0;
   background: transparent;
   color: #246bc5;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   padding: 0;
 }
@@ -317,27 +379,28 @@
   text-decoration: underline;
 }
 
-/* Login Button */
 .submitButton {
   width: 100%;
-  min-height: 49px;
+  min-height: 46px;
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 10px;
   border: 0;
-  border-radius: 11px;
-  color: white;
+  border-radius: 10px;
+  color: #fff;
   font-size: 14px;
   font-weight: 700;
   background: linear-gradient(100deg, #0876e8, #245de0, #6245e9);
-  box-shadow: 0 9px 20px rgba(39, 102, 219, 0.22);
-  transition: 0.2s;
+  box-shadow: 0 8px 17px rgba(39, 102, 219, 0.2);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
 }
 
 .submitButton:hover {
   transform: translateY(-1px);
-  box-shadow: 0 12px 24px rgba(39, 102, 219, 0.3);
+  box-shadow: 0 10px 20px rgba(39, 102, 219, 0.3);
 }
 
 .submitButton:disabled {
@@ -346,23 +409,29 @@
   transform: none;
 }
 
-/* Messages */
+.loginCard button:focus-visible,
+.rememberOption input:focus-visible {
+  outline: 3px solid #91b9f8;
+  outline-offset: 2px;
+}
+
 .secureNote {
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 6px;
-  color: #8492a9;
-  font-size: 10px;
-  margin-top: 19px;
+  color: #71819b;
+  font-size: 11px;
+  margin-top: 14px;
 }
 
 .statusMessage {
-  font-size: 11px;
+  overflow-wrap: anywhere;
+  font-size: 12px;
   line-height: 1.5;
   border-radius: 9px;
   padding: 9px 11px;
-  margin: 0 0 14px;
+  margin: 0 0 13px;
 }
 
 .error {
@@ -377,7 +446,7 @@
   border: 1px solid #d2f0dc;
 }
 
-/* Successful Login */
+/* Existing signed-in confirmation state. */
 .signedInState {
   text-align: center;
 }
@@ -396,7 +465,6 @@
 .signedInState .cardKicker {
   margin-bottom: 7px;
 }
-
 .signedInState .cardDescription {
   margin: 8px 0 14px;
 }
@@ -413,30 +481,13 @@
   margin-bottom: 13px;
 }
 
-/* Footer */
-.heroFooter {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  color: #8292ac;
-  font-size: 9px;
-  letter-spacing: 0.14em;
-  font-weight: 700;
-  margin-top: 26px;
-}
-
-.heroFooter i {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: #4388df;
-}
-
 .pageFooter {
-  color: #8a98ad;
-  font-size: 10px;
+  position: relative;
+  color: #687c97;
+  font-size: 11px;
   text-align: center;
-  padding: 16px 8px 0;
+  padding: 14px 8px 0;
+  line-height: 1.5;
 }
 
 .pageFooter span {
@@ -444,200 +495,147 @@
   padding: 0 5px;
 }
 
-/* Mobile Design */
-@media (max-width: 600px) {
+/* Fit comfortably inside a short laptop browser window. */
+@media (min-width: 861px) and (max-height: 690px) {
   .pageShell {
-    padding: 12px;
+    padding-block: 16px;
+  }
+  .heroInner {
+    padding-block: 26px;
+  }
+  .brandLockup {
+    margin-bottom: 20px;
+  }
+  .brandLogo {
+    width: min(205px, 100%);
+  }
+  .cardHeading {
+    margin-bottom: 17px;
+  }
+  .roleSelector {
+    margin-bottom: 13px;
+  }
+  .roleOption {
+    min-height: 62px;
+    padding-block: 7px;
+  }
+  .passwordLabel {
+    margin-top: 12px;
+  }
+  .formOptions {
+    margin: 12px 0 14px;
+  }
+  .secureNote {
+    margin-top: 12px;
+  }
+}
+
+/* Tablet and phone: keep the full form usable, never squeeze columns. */
+@media (max-width: 860px) {
+  .pageShell {
+    padding: 16px;
+  }
+  .heroPanel {
+    max-width: 520px;
+    border-radius: 22px;
+  }
+  .heroPanel::before,
+  .heroPanel::after,
+  .gridTexture {
+    display: none;
+  }
+  .heroInner {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+  }
+  .heroCopy {
+    width: 100%;
+    padding: 24px 26px 22px;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(145deg, #f7fbff, #e8f0ff);
+    border-bottom: 1px solid #dae6fa;
+  }
+  .brandLockup {
+    margin-bottom: 14px;
+    justify-content: center;
+  }
+  .brandLogo {
+    width: 146px;
+  }
+  .eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    margin-bottom: 9px;
+  }
+  .heroCopy h1 {
+    font-size: clamp(24px, 4.5vw, 29px);
+  }
+  .heroDescription {
+    margin-top: 9px;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  .loginCard {
+    width: 100%;
+    max-width: 470px;
+    padding: 23px 26px 22px;
+  }
+  .cardHeading {
+    margin-bottom: 18px;
+  }
+  .cardHeading h2 {
+    font-size: 21px;
+  }
+}
+
+@media (max-width: 420px) {
+  .pageShell {
+    padding: 10px;
     justify-content: flex-start;
   }
-
-  .heroPanel {
-    min-height: calc(100vh - 52px);
-    border-radius: 20px;
+  .heroCopy {
+    padding: 20px 15px 19px;
   }
-
-  .heroInner {
-    padding: 27px 15px 24px;
-  }
-
-  .brandLogo {
-    width: 170px;
-    height: 113px;
-  }
-
-  .eyebrow {
-    font-size: 8px;
-    letter-spacing: 0.12em;
-  }
-
-  .heroInner h1 {
-    font-size: 29px;
-  }
-
-  .heroDescription {
-    font-size: 12px;
-    margin: 11px 0 20px;
-  }
-
   .loginCard {
-    padding: 23px 19px 20px;
-    border-radius: 17px;
+    padding: 21px 16px 19px;
   }
-
+  .cardHeading {
+    gap: 9px;
+  }
+  .cardIcon {
+    width: 36px;
+    height: 36px;
+  }
   .cardHeading h2 {
     font-size: 19px;
   }
-
-  .heroFooter {
-    font-size: 8px;
-    gap: 8px;
-  }
-
-  .pageFooter {
-    font-size: 9px;
-  }
-}
-
-/*XXXXXX for the different section staff or student  XXXXXX */
-
-/* Account Type Selection */
-
-.roleSelector {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 11px;
-  margin-bottom: 21px;
-}
-
-.roleOption {
-  min-height: 105px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  padding: 12px 8px;
-  border: 1px solid #dce5f2;
-  border-radius: 12px;
-  background: #fbfdff;
-  color: #7d8ca5;
-  transition: all 0.2s ease;
-}
-
-.roleOption span {
-  color: #263c60;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.roleOption small {
-  color: #8997ac;
-  font-size: 10px;
-}
-
-.roleOption:hover {
-  border-color: #75a7ed;
-  background: #f5f9ff;
-}
-
-.roleOptionActive {
-  border: 1.5px solid #4388ed;
-  background: #edf5ff;
-  color: #1769d2;
-  box-shadow: 0 0 0 3px rgba(49, 126, 231, 0.08);
-}
-
-.roleOptionActive span {
-  color: #1769d2;
-}
-
-.roleOptionActive small {
-  color: #5c7fae;
-}
-
-.roleOption:focus-visible {
-  outline: 3px solid rgba(49, 126, 231, 0.25);
-  outline-offset: 2px;
-}
-
-/* Account Type Selection - Student, Staff and Admin */
-
-.roleSelector {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 11px;
-  margin-bottom: 21px;
-}
-
-.roleOption {
-  min-height: 105px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  padding: 12px 8px;
-  border: 1px solid #dce5f2;
-  border-radius: 12px;
-  background: #fbfdff;
-  color: #7d8ca5;
-  text-align: center;
-  transition: all 0.2s ease;
-}
-
-.roleOption span {
-  color: #263c60;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.roleOption small {
-  color: #8997ac;
-  font-size: 10px;
-}
-
-.roleOption:hover {
-  border-color: #75a7ed;
-  background: #f5f9ff;
-}
-
-.roleOptionActive {
-  border: 1.5px solid #4388ed;
-  background: #edf5ff;
-  color: #1769d2;
-  box-shadow: 0 0 0 3px rgba(49, 126, 231, 0.08);
-}
-
-.roleOptionActive span {
-  color: #1769d2;
-}
-
-.roleOptionActive small {
-  color: #5c7fae;
-}
-
-.roleOption:focus-visible {
-  outline: 3px solid rgba(49, 126, 231, 0.25);
-  outline-offset: 2px;
-}
-
-/* Mobile Account Selection */
-
-@media (max-width: 600px) {
   .roleSelector {
     gap: 7px;
   }
-
   .roleOption {
-    min-height: 95px;
-    padding: 10px 5px;
+    min-height: 65px;
+    padding: 7px 4px;
   }
-
   .roleOption span {
     font-size: 11px;
   }
+  .inputWrap input {
+    font-size: 16px;
+  }
+  .pageFooter {
+    font-size: 10px;
+  }
+}
 
-  .roleOption small {
-    font-size: 9px;
+@media (prefers-reduced-motion: reduce) {
+  .loginCard button,
+  .inputWrap {
+    transition: none;
+  }
+  .submitButton:hover {
+    transform: none;
   }
 }

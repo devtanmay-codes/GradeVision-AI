@@ -1,93 +1,60 @@
-import { FileText, Download, X } from "lucide-react";
-
+import { Download } from "lucide-react";
+import ReportDataTable from "./RecentReports";
 import styles from "./Reports.module.css";
 
-// --------------------------------------------------
-// REPORT PREVIEW COMPONENT
-// --------------------------------------------------
-
 export default function ReportPreview({
-  selectedReport,
-  closePreview,
-  formatDate,
-  downloadReport,
+  report,
+  onDownload,
+  canDownload,
+  downloading,
+  downloadError,
 }) {
-  if (!selectedReport) {
-    return null;
-  }
-
+  const date = new Date(report.generated_at).toLocaleString("en-IN", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+  });
   return (
-    <div className={styles.modalOverlay} onClick={closePreview}>
-      <div
-        className={styles.modal}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="report-preview-title"
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* MODAL HEADER */}
-        <div className={styles.modalHeader}>
+    <div className={styles.tableCard}>
+      <div className={styles.reportFilterPanel}>
+        <div className={styles.sectionHeader}>
           <div>
-            <h3 id="report-preview-title">Report Preview</h3>
-            <p>{selectedReport.name}</p>
+            <h3>{report.name}</h3>
+            <p>
+              {report.filters.academic_year || "No accessible academic year"} ·
+              generated {date}
+            </p>
           </div>
-
-          <button
-            type="button"
-            className={styles.closeButton}
-            aria-label="Close report preview"
-            onClick={closePreview}
-          >
-            <X size={22} />
-          </button>
+          {canDownload && (
+            <button
+              className={styles.generateButton}
+              type="button"
+              disabled={downloading}
+              onClick={onDownload}
+            >
+              <Download size={17} />{" "}
+              {downloading ? "Downloading…" : "Download CSV"}
+            </button>
+          )}
         </div>
-
-        {/* REPORT INFORMATION */}
-        <div className={styles.modalInfo}>
-          <FileText size={35} />
-
-          <h3>{selectedReport.name}</h3>
-
-          <p>
-            {selectedReport.period} • {formatDate(selectedReport.date)}
-          </p>
-        </div>
-
-        {/* REPORT DETAILS */}
-        <div className={styles.reportDetails}>
-          {selectedReport.details.map(({ label, value }) => (
-            <div className={styles.detailRow} key={label}>
+        <div className={styles.liveMetricGrid}>
+          {report.metrics.map(({ label, value }) => (
+            <div className={styles.liveMetric} key={label}>
               <span>{label}</span>
               <strong>{value}</strong>
             </div>
           ))}
         </div>
-
-        {/* SAMPLE DATA NOTE */}
-        <p className={styles.previewNote}>
-          This report contains sample data for demonstration purposes.
-        </p>
-
-        {/* MODAL ACTIONS */}
-        <div className={styles.modalActions}>
-          <button
-            type="button"
-            className={styles.cancelButton}
-            onClick={closePreview}
-          >
-            Close
-          </button>
-
-          <button
-            type="button"
-            className={styles.generateButton}
-            onClick={() => downloadReport(selectedReport)}
-          >
-            <Download size={17} />
-            Download CSV
-          </button>
-        </div>
+        <p className={styles.reportHint}>{report.note}</p>
+        {downloadError && (
+          <p className={styles.reportError} role="alert">
+            {downloadError}
+          </p>
+        )}
       </div>
+      <ReportDataTable report={report} />
     </div>
   );
 }

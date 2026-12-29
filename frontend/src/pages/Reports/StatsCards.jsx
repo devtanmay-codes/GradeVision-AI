@@ -1,44 +1,32 @@
-import { Files, GraduationCap, Brain, ArrowUpRight } from "lucide-react";
-
+import { Users, GraduationCap, Files } from "lucide-react";
 import styles from "./Reports.module.css";
 
-// --------------------------------------------------
-// ROLE-BASED STATISTICS
-// --------------------------------------------------
-
-const statDefinitions = [
-  ["Total Reports", Files, "blue"],
-  ["Academic Reports", GraduationCap, "green"],
-  ["Prediction Reports", Brain, "purple"],
-];
-
-const statistics = {
-  admin: ["98", "56", "42"],
-  faculty: ["28", "16", "12"],
-  student: ["8", "5", "3"],
-};
-
-// --------------------------------------------------
-// STATISTICS CARDS
-// --------------------------------------------------
-
-export default function StatsCards({ role }) {
-  const stats = statistics[role] || statistics.student;
-
+export default function StatsCards({ role, records, categoryCount }) {
+  const stats = [
+    [
+      role === "student" ? "My Enrollments" : "Accessible Students",
+      new Set(
+        records.map((r) =>
+          role === "student" ? r.enrollment_id : r.student_id,
+        ),
+      ).size,
+      Users,
+      "blue",
+    ],
+    ["Subject Records", records.length, GraduationCap, "green"],
+    ["Available Report Types", categoryCount, Files, "purple"],
+  ];
   return (
     <div className={styles.statsGrid}>
-      {statDefinitions.map(([title, Icon, color], index) => (
+      {stats.map(([title, value, Icon, color]) => (
         <div className={styles.statCard} key={title}>
           <div className={styles.statTop}>
             <div className={`${styles.statIcon} ${styles[color]}`}>
               <Icon size={22} />
             </div>
-
-            <ArrowUpRight size={17} className={styles.cardArrow} />
           </div>
-
           <p>{title}</p>
-          <h2>{stats[index]}</h2>
+          <h2>{value.toLocaleString("en-IN")}</h2>
         </div>
       ))}
     </div>

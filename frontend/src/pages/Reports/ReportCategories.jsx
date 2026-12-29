@@ -71,6 +71,8 @@ export const reportCategories = [
 export default function ReportCategories({
   visibleCategories,
   selectCategory,
+  selectedCategory,
+  disabled,
 }) {
   return (
     <>
@@ -86,7 +88,10 @@ export default function ReportCategories({
       <div className={styles.categoryGrid}>
         {visibleCategories.map(
           ({ id, title, description, icon: Icon, color }) => (
-            <div className={styles.categoryCard} key={id}>
+            <div
+              className={`${styles.categoryCard} ${selectedCategory === id ? styles.selectedCategory : ""}`}
+              key={id}
+            >
               <div className={`${styles.categoryIcon} ${styles[color]}`}>
                 <Icon size={24} />
               </div>
@@ -97,9 +102,11 @@ export default function ReportCategories({
               <button
                 type="button"
                 className={styles.viewCategory}
+                aria-pressed={selectedCategory === id}
+                disabled={disabled}
                 onClick={() => selectCategory(id)}
               >
-                View Reports
+                {selectedCategory === id ? "Selected Report" : "View Report"}
                 <ArrowRight size={15} />
               </button>
             </div>

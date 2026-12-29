@@ -805,3 +805,90 @@
     flex-wrap: wrap;
   }
 }
+
+/* Live reporting, retaining the existing dashboard visual language. */
+.selectedCategory {
+  border-color: #93c5fd;
+  box-shadow: 0 0 0 2px #eaf1ff;
+}
+.reportFilterPanel {
+  padding: 22px;
+}
+.liveFilters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: 15px;
+}
+.liveFilters label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12px;
+  color: #334155;
+  min-width: 0;
+  font-weight: 600;
+}
+.liveFilters select {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 10px 12px;
+  min-height: 42px;
+  color: #172554;
+  background: #fff;
+  font: inherit;
+  font-weight: 400;
+}
+.liveFilters select:focus {
+  outline: 2px solid #93c5fd;
+}
+.generateButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.liveMetricGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+.liveMetric {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #f8fafc;
+  border: 1px solid #e8edf5;
+  border-radius: 10px;
+  padding: 14px;
+}
+.liveMetric span {
+  color: #64748b;
+  font-size: 12px;
+}
+.liveMetric strong {
+  color: #172554;
+  font-size: 20px;
+}
+.reportHint,
+.reportState {
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.reportHint {
+  margin: 15px 0 0;
+}
+.reportState {
+  padding: 18px;
+  margin: 0;
+}
+.reportError {
+  background: #fef2f2;
+  color: #b91c1c;
+  border-radius: 8px;
+  margin: 12px;
+  padding: 12px;
+  font-size: 13px;
+  line-height: 1.6;
+}
