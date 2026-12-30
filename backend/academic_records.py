@@ -24,7 +24,11 @@ SELECT ss.enrollment_id, ss.subject_id, e.student_id, u.name AS student_name,
        a.enrollment_id AS attendance_record_id,
        a.lectures_conducted, a.lectures_attended, a.attendance_percentage, a.attendance_status,
        m.enrollment_id AS marks_record_id,
-       m.internal_marks, m.internal_status, m.assignment_marks, m.assignment_status,
+       m.internal_marks, m.internal_status, m.assignment_marks,
+       CASE WHEN task_sub.assignment_id IS NOT NULL AND task_sub.submitted_at IS NULL
+                      AND task.due_at < UTC_TIMESTAMP() THEN 'Not submitted'
+            ELSE m.assignment_status END AS assignment_status,
+       CASE WHEN task_sub.assignment_id IS NOT NULL THEN 1 ELSE 0 END AS assignment_managed,
        m.end_sem_marks, m.end_sem_status, m.actual_total
 FROM student_subjects ss
 JOIN enrollments e ON e.enrollment_id = ss.enrollment_id
@@ -34,6 +38,9 @@ JOIN class_sections c ON c.class_id = e.class_id
 JOIN subjects sub ON sub.subject_id = ss.subject_id
 LEFT JOIN attendance a ON a.enrollment_id = ss.enrollment_id AND a.subject_id = ss.subject_id
 LEFT JOIN marks m ON m.enrollment_id = ss.enrollment_id AND m.subject_id = ss.subject_id
+LEFT JOIN assignment_submissions task_sub ON task_sub.enrollment_id = ss.enrollment_id
+    AND task_sub.subject_id = ss.subject_id AND task_sub.standard_slot = 1
+LEFT JOIN assignments task ON task.assignment_id = task_sub.assignment_id
 """
 
 ATTENDANCE_FIELDS = ("lectures_conducted", "lectures_attended")
@@ -67,6 +74,7 @@ def serialize_record(row, policy):
     result["attendance_status"] = classify_attendance(fraction, policy)
     for field in ("internal_status", "assignment_status", "end_sem_status"):
         result[field] = row[field] or "Not recorded"
+    result["assignment_managed"] = bool(row["assignment_managed"])
     result["attendance_version"] = version_for(row, ATTENDANCE_FIELDS)
     result["marks_version"] = version_for(row, MARK_FIELDS)
     return result
@@ -210,6 +218,10 @@ def save_marks(db, user, enrollment_id, subject_id, data):
                               row["internal_max"], EXAM_STATUSES, {"Present"})
     assignment = validated_mark(data, "assignment_marks", "assignment_status", "Assignment marks",
                                 row["assignment_max"], ASSIGNMENT_STATUSES, {"Submitted", "Late submission"})
+    if row["assignment_managed"] and (
+            assignment[0] != (Decimal(str(row["assignment_marks"])) if row["assignment_marks"] is not None else None)
+            or assignment[1] != row["assignment_status"]):
+        raise RecordError("This assignment is managed by Academic Tasks. Evaluate it there instead.", 409)
     end_sem = validated_mark(data, "end_sem_marks", "end_sem_status", "End-semester marks",
                              row["end_sem_max"], EXAM_STATUSES, {"Present"})
     values = (*internal, *assignment, *end_sem, user["id"])
