@@ -14,7 +14,8 @@ const descriptions = {
   edit_students: "Edit academic student records within assigned scope.",
   manage_attendance: "Update attendance for assigned student-subject records.",
   manage_marks: "Update marks for assigned student-subject records.",
-  manage_practice: "Create and assign practice activities.",
+  manage_practice:
+    "Post standard assignments and optional study resources for assigned students. Standard posting and evaluation also require Manage Academic Marks.",
   view_reports: "View authorized academic reports.",
   generate_reports: "Generate authorized academic reports.",
   download_reports: "Download authorized academic reports.",

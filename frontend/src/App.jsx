@@ -12,7 +12,7 @@ import LandingPage from "./pages/LandingPage";
 
 import Dashboard from "./pages/Dashboard/Dashboard";
 import Performance from "./pages/Performance/Performance";
-import Practice from "./pages/Practice/Practice";
+import AcademicTasks from "./pages/AcademicTasks/AcademicTasks";
 import Reports from "./pages/Reports/Reports";
 import Settings from "./pages/Settings/Settings";
 
@@ -126,8 +126,9 @@ export default function App() {
       case "performance":
         return <Performance user={user} />;
 
+      case "academic tasks":
       case "practice":
-        return <Practice user={user} />;
+        return <AcademicTasks user={user} />;
 
       case "reports":
         return <Reports user={user} />;

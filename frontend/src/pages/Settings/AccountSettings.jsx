@@ -17,7 +17,7 @@ import styles from "./Settings.module.css";
 
 const notificationOptions = [
   ["academic", "Academic Updates", "Marks, attendance and academic changes."],
-  ["practice", "Practice Reminders", "Upcoming and pending practice tests."],
+  ["practice", "Academic Task Reminders", "Upcoming and pending assignments."],
   [
     "predictions",
     "AI Prediction Updates",

@@ -1,7 +1,7 @@
 import {
   LayoutDashboard,
   ChartNoAxesCombined,
-  Target,
+  ClipboardList,
   FileChartColumn,
   Settings,
   GraduationCap,
@@ -25,8 +25,8 @@ export default function Sidebar({ activePage, onNavigate, user, onLogout }) {
       icon: ChartNoAxesCombined,
     },
     {
-      name: "Practice",
-      icon: Target,
+      name: "Academic Tasks",
+      icon: ClipboardList,
     },
     {
       name: "Reports",

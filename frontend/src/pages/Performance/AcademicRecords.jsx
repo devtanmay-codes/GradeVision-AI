@@ -246,18 +246,26 @@ function RecordEditor({ edit, saving, error, onClose, onSave }) {
               {markDefinitions.map((def, index) => {
                 const status = form[`${def.key}_status`];
                 const scored = def.scored.includes(status);
+                const managed =
+                  def.key === "assignment" && row.assignment_managed;
                 return (
                   <div className={styles.recordMarkGroup} key={def.key}>
                     <h4>
                       {def.title} / {row[def.maxKey]}
                     </h4>
+                    {managed && (
+                      <p className={styles.recordHelp}>
+                        Managed by Academic Tasks. Evaluate this assignment
+                        there.
+                      </p>
+                    )}
                     <div className={styles.recordFormGrid}>
                       <label>
                         Status
                         <select
                           autoFocus={index === 0}
                           value={status}
-                          disabled={saving}
+                          disabled={saving || managed}
                           onChange={(event) =>
                             changeStatus(def, event.target.value)
                           }
@@ -278,7 +286,7 @@ function RecordEditor({ edit, saving, error, onClose, onSave }) {
                           step="0.01"
                           value={form[`${def.key}_marks`]}
                           required={scored}
-                          disabled={saving || !scored}
+                          disabled={saving || !scored || managed}
                           placeholder={scored ? "Enter marks" : "Not recorded"}
                           onChange={(event) =>
                             setValue(`${def.key}_marks`, event.target.value)
